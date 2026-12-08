@@ -165,6 +165,19 @@ the figure is not trustworthy.
 
 ## Timeline
 
+**2026-12-08 — Session B ran, but GitHub was unreachable (expired `GH_TOKEN`); re-publish without retraining.**
+Nothing from Session B reached the results branch: its last commit is still sw1's `bias0_s17` (2026-11-23). The
+pipeline publishes after every stage, failures included, so silence meant the GitHub push itself failed, and the
+cause was confirmed as an expired fine-grained token. Nothing needs re-running:
+- Pass 12's `pass12_attribution.csv` was also uploaded to each run's HF repo (`hf_push_results`, HF token).
+  `run_all --stage publish --hf-files pass12_attribution.csv` pulls only that file back and publishes it; other
+  files on the branch are kept.
+- traj1's `pub/` folder is in the Session B version's saved output. `seed_sweep --sweep-id traj1 --republish <dir>`
+  publishes it with the sweep summary.
+- Notebook `PLAN = "republish"` runs cell 9f (tests: `test_republish_sends_a_saved_sweep_folder`,
+  `test_hf_pull_results_can_be_limited_to_named_files`).
+- If the saved output were missing, traj1 could be rerun: training is deterministic, so it would reproduce exactly.
+
 **2026-11-23 — Prepared: Session B (does a wrong answer come from a colliding fact? how does the key code form?).**
 - **Pass 12** (`iota/attribution.py`; `--passes 12`; SUMMARY section 4j). It decodes each query's two-digit answer:
   the first digit is teacher-forced, the second conditioned on the model's own first digit (one extra forward pass).

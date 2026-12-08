@@ -375,3 +375,25 @@ def test_per_layer_bias_configs_build_the_intended_gates():
             if isinstance(m, GatedLinearAttention)] == [1.0, 3.0, 4.0]
     with pytest.raises(ValueError):
         layer_values([0.0, 1.0], 5, "decay_bias_init")
+
+
+def test_hf_pull_results_can_be_limited_to_named_files(tmp_path, monkeypatch):
+    # run_all --stage publish --hf-files pass12_attribution.csv: re-publish one pass without touching the others.
+    import huggingface_hub
+    import scripts.run_all as ra
+
+    class FakeApi:
+        def list_repo_files(self, repo, repo_type="model"):
+            return ["pass1_capacity.csv", "pass12_attribution.csv", "gated_linear_sweep.safetensors",
+                    "logs/pass12.csv"]
+
+    def fake_download(repo_id, filename, repo_type, token, local_dir):
+        open(os.path.join(local_dir, filename), "w").write("x\n")
+
+    monkeypatch.setattr(ra, "RESULTS_DIR", str(tmp_path))
+    monkeypatch.setattr(ra, "_hf_api", lambda token: FakeApi())
+    monkeypatch.setattr(huggingface_hub, "hf_hub_download", fake_download)
+    ra.hf_pull_results("me/repo", "tok", only={"pass12_attribution.csv"})
+    assert sorted(os.listdir(tmp_path)) == ["pass12_attribution.csv"]
+    ra.hf_pull_results("me/repo", "tok")
+    assert sorted(os.listdir(tmp_path)) == ["pass12_attribution.csv", "pass1_capacity.csv"]

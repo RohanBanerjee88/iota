@@ -93,3 +93,23 @@ def test_sweep_runs_jobs_in_parallel_publishes_and_resumes(tmp_path):
     cmd[cmd.index("--out") + 1] = str(tmp_path / "out2")
     again = subprocess.run(cmd, cwd=REPO_ROOT, env=env, capture_output=True, text=True, timeout=600)
     assert again.returncode == 0 and "0 jobs to run (2 already done)" in again.stdout, again.stdout
+
+
+def test_republish_sends_a_saved_sweep_folder(tmp_path):
+    # GitHub token expired mid-session (2026-11-24): the sweep's pub/ folder survives in the run's output.
+    bare = str(tmp_path / "remote.git")
+    subprocess.run(["git", "init", "--bare", "--quiet", bare], check=True)
+    pub = tmp_path / "pub"
+    (pub / "logs").mkdir(parents=True)
+    _write_job(str(pub), "bias0", 5, [(1500, 0.02), (9000, 0.83)])
+    _write_job(str(pub), "nudge", 5, [(1500, 0.01), (9000, 0.04)])
+    (pub / "bias0_s05_trajectory.csv").write_text("step,n_bindings\n500,32\n")
+    (pub / "logs" / "bias0_s05.log").write_text("training log\n")
+    env = {k: v for k, v in os.environ.items() if k != "GH_TOKEN"}
+    out = subprocess.run([sys.executable, "-m", "scripts.seed_sweep", "--sweep-id", "swR", "--republish", str(pub),
+                          "--remote-url", f"file://{bare}"], cwd=REPO_ROOT, env=env, capture_output=True, text=True)
+    assert out.returncode == 0, out.stdout + out.stderr
+    assert "republishing 2 jobs" in out.stdout
+    for f in ("bias0_s05_meta.json", "nudge_s05_history.json", "bias0_s05_trajectory.csv", "logs/bias0_s05.log"):
+        assert _git_show(bare, f"runs/swR/{f}").returncode == 0, f
+    assert "| nudge |" in _git_show(bare, "runs/swR/SUMMARY.md").stdout

@@ -385,9 +385,19 @@ def main() -> int:
     ap.add_argument("--traj-facts", type=int, default=32, help="facts per prompt for the trajectory")
     ap.add_argument("--no-gh", action="store_true")
     ap.add_argument("--remote-url", default=None, help="override the push URL (tests)")
+    ap.add_argument("--republish", default=None, metavar="PUB_DIR",
+                    help="publish an existing sweep folder (its pub/ directory) to runs/<sweep-id>/ and exit -- "
+                         "for results saved while GitHub was unreachable")
     args = ap.parse_args()
     if args.worker:
         return worker(args.worker)
+    if args.republish:
+        from scripts.sync_results import sync
+        n = len(collect_rows(args.republish))
+        print(f"[sweep] republishing {n} jobs from {args.republish} -> runs/{args.sweep_id}/", flush=True)
+        ok = sync(args.republish, args.sweep_id, stage="republish", token=os.environ.get("GH_TOKEN"),
+                  remote_url=args.remote_url or os.environ.get("IOTA_GH_REMOTE_URL"), summary_fn=sweep_summary)
+        return 0 if ok and n else 1
     return coordinate(args)
 
 

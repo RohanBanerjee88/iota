@@ -182,8 +182,8 @@ def hf_push(run_name: str, repo: str, token) -> None:
             print(f"  [hf] pushed {name}", flush=True)
 
 
-def hf_pull_results(repo: str, token) -> None:
-    """Fetch result CSVs that exist on the Hub but not locally.
+def hf_pull_results(repo: str, token, only=None) -> None:
+    """Fetch result CSVs that exist on the Hub but not locally (`only`: restrict to these file names).
 
     Kaggle wipes the disk between sessions, so the plot stage in Session B would
     otherwise only see Session B's own CSVs and silently drop Session A's panels.
@@ -199,6 +199,8 @@ def hf_pull_results(repo: str, token) -> None:
         print(f"  [hf] cannot list {repo} ({e})", flush=True)
         return
     for f in remote:
+        if only is not None and f not in only:
+            continue
         if f.endswith(".csv") and "/" not in f and not os.path.exists(os.path.join(RESULTS_DIR, f)):
             try:
                 hf_hub_download(repo_id=repo, filename=f, repo_type="model", token=token,
@@ -550,7 +552,7 @@ def main() -> int:
 
     ap = argparse.ArgumentParser(description="iota Phase-6 end-to-end driver")
     ap.add_argument("--stage", default="all",
-                    choices=["all", "tune", "train", "sanity", "eval", "profile", "plot", "status"])
+                    choices=["all", "tune", "train", "sanity", "eval", "profile", "plot", "status", "publish"])
     ap.add_argument("--only", choices=ARCH_ORDER, help="train/tune just one architecture")
     ap.add_argument("--passes", default="1,3", help="eval passes, e.g. '1,3' or '2,4' (4 = key-length diagnostic, 5 = joint load x distance grid, 6 = free-running, 7 = matched histories, 8 = gate statistics, 9 = gate-clamp intervention, 10 = gate replay controls, 11 = which facts are retrievable, 12 = whose value a wrong answer gives)")
     ap.add_argument("--repo", default="BanerjeeRohan44/iota-sweep")
@@ -572,6 +574,8 @@ def main() -> int:
     ap.add_argument("--tune-lrs", default="0.00075,0.0015",
                     help="lr grid for --stage tune (same grid for every arch)")
     ap.add_argument("--tune-steps", type=int, default=4000)
+    ap.add_argument("--hf-files", default="",
+                    help="publish: only these result CSVs (comma-separated) are pulled from the HF repo")
     args = ap.parse_args()
 
     if args.smoke:
@@ -589,6 +593,20 @@ def main() -> int:
           f"hf={'off' if args.no_hf else args.repo} "
           f"github={'off' if args.no_gh else f'{args.gh_repo}@kaggle-results/runs/{args.run_id}'}"
           f"{'  [SMOKE -> ' + SMOKE_DIR + ']' if args.smoke else ''}", flush=True)
+
+    if args.stage == "publish":
+        # Re-publish results that reached the HF repo but not GitHub (e.g. the GitHub token had expired):
+        # pull the run's result CSVs from --repo, then sync them to runs/<run-id>/ (files there are kept).
+        only = {f.strip() for f in args.hf_files.split(",") if f.strip()} or None
+        os.makedirs(RESULTS_DIR, exist_ok=True)
+        if not args.no_hf:
+            hf_pull_results(args.repo, args.token, only=only)
+        if args.no_gh:
+            print("!! publish needs GH_TOKEN (GitHub publishing is off)", flush=True)
+            return 1
+        ok = _publish(args, "publish (from HF)")
+        print(f"GitHub link: {'OK' if ok else 'FAILED'}", flush=True)
+        return 0 if ok else 1
 
     if args.stage == "status":
         for arch in _archs():

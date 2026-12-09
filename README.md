@@ -4,12 +4,12 @@ Written automatically by `scripts/sync_results.py`. Never merge this branch into
 
 | run | updated | last stage | device | code |
 |---|---|---|---|---|
+| [r09](runs/r09/SUMMARY.md) | 2026-12-09 00:24 UTC | eval 12 | Tesla T4 | `f2b92df` |
 | [r08](runs/r08/SUMMARY.md) | 2026-12-09 00:23 UTC | eval 12 | Tesla T4 | `f2b92df` |
 | [r07](runs/r07/SUMMARY.md) | 2026-12-09 00:23 UTC | eval 12 | Tesla T4 | `f2b92df` |
 | [r06](runs/r06/SUMMARY.md) | 2026-12-09 00:22 UTC | eval 12 | Tesla T4 | `f2b92df` |
 | [r05](runs/r05/SUMMARY.md) | 2026-12-09 00:22 UTC | eval 12 | Tesla T4 | `f2b92df` |
 | [r04](runs/r04/SUMMARY.md) | 2026-12-09 00:22 UTC | eval 12 | Tesla T4 | `f2b92df` |
-| [r09](runs/r09/SUMMARY.md) | 2026-12-09 00:21 UTC | eval 4 | Tesla T4 | `f2b92df` |
 | [r40](runs/r40/SUMMARY.md) | 2026-12-09 00:12 UTC | publish (from HF) | Tesla T4 | `f2b92df` |
 | [r39](runs/r39/SUMMARY.md) | 2026-12-09 00:12 UTC | publish (from HF) | Tesla T4 | `f2b92df` |
 | [r38](runs/r38/SUMMARY.md) | 2026-12-09 00:12 UTC | publish (from HF) | Tesla T4 | `f2b92df` |

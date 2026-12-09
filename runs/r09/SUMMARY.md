@@ -1,6 +1,6 @@
 # iota run `r09`
 
-- **updated:** 2026-12-09 00:21 UTC (last stage: `eval 4`)
+- **updated:** 2026-12-09 00:24 UTC (last stage: `eval 12`)
 - **code:** `f2b92df` on `claude/wonderful-ritchie-hbm5zn`
 - **device:** Tesla T4 · torch 2.10.0+cu128 · Kaggle Batch
 
@@ -192,6 +192,34 @@ Per-query recall by how many facts were written AFTER the queried one (0 = the l
 | 32 | 289 | 1.000 | 32.0 | 1.000 | 1.000 | 1.000 | 1.00 | 0.00 |
 | 64 | 386 | 0.985 | 63.0 | 0.795 | 0.997 | 0.998 | 1.00 | 0.00 |
 | 128 | 773 | 0.981 | 125.6 | 0.817 | 0.992 | 0.985 | 1.00 | 0.00 |
+
+## 4j. Whose value does a wrong answer give (Pass 12)
+
+Each query's two-digit answer is decoded (second digit conditioned on the model's own first digit). For wrong answers: how often the value is another fact's value (vs chance), and, when it is, how much more often than chance that fact's key shares the queried key's digit count / last digit / both / first digit, or sits next to it in the definitions (lift = 1 is chance).
+
+**transformer**
+
+| facts | recall | 1 / 2 / 3-digit keys | wrong = another fact's value (chance) | lift: len | last | len+last | first | adjacent |
+|---:|---:|---|---|---:|---:|---:|---:|---:|
+| 8 | 0.975 | 0.97 / 0.98 / 0.96 | 1.00 (0.07) | 0.79 | 4.30 | 4.09 | 0.82 | 0.90 |
+| 32 | 0.846 | 0.89 / 0.86 / 0.80 | 1.00 (0.27) | 0.83 | 6.01 | 5.04 | 0.99 | 1.02 |
+| 64 | 0.604 | 0.64 / 0.62 / 0.53 | 1.00 (0.48) | 0.94 | 4.23 | 3.83 | 1.00 | 1.06 |
+
+**gated_linear**
+
+| facts | recall | 1 / 2 / 3-digit keys | wrong = another fact's value (chance) | lift: len | last | len+last | first | adjacent |
+|---:|---:|---|---|---:|---:|---:|---:|---:|
+| 8 | 0.991 | 0.99 / 0.99 / 0.99 | 0.72 (0.07) | 0.94 | 3.21 | 2.10 | 1.07 | 1.04 |
+| 32 | 0.861 | 0.85 / 0.86 / 0.86 | 0.79 (0.27) | 0.93 | 4.24 | 3.31 | 0.96 | 0.98 |
+| 64 | 0.508 | 0.51 / 0.51 / 0.49 | 0.83 (0.48) | 0.99 | 3.02 | 2.67 | 1.02 | 1.14 |
+
+**hybrid**
+
+| facts | recall | 1 / 2 / 3-digit keys | wrong = another fact's value (chance) | lift: len | last | len+last | first | adjacent |
+|---:|---:|---|---|---:|---:|---:|---:|---:|
+| 8 | 1.000 | 1.00 / 1.00 / 1.00 | 0.00 (0.00) | – | – | – | – | – |
+| 32 | 1.000 | 1.00 / 1.00 / 1.00 | 0.00 (0.00) | – | – | – | – | – |
+| 64 | 0.988 | 0.98 / 0.99 / 0.98 | 0.58 (0.48) | 1.14 | 2.62 | 3.58 | 1.10 | 0.00 |
 
 ## 5. Prefill cost (one forward pass, batch 1; mostly kernel quality)
 

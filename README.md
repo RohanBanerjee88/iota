@@ -4,6 +4,7 @@ Written automatically by `scripts/sync_results.py`. Never merge this branch into
 
 | run | updated | last stage | device | code |
 |---|---|---|---|---|
+| [r37](runs/r37/SUMMARY.md) | 2026-12-09 00:11 UTC | publish (from HF) | Tesla T4 | `f2b92df` |
 | [r36](runs/r36/SUMMARY.md) | 2026-12-09 00:11 UTC | publish (from HF) | Tesla T4 | `f2b92df` |
 | [r35](runs/r35/SUMMARY.md) | 2026-12-09 00:11 UTC | publish (from HF) | Tesla T4 | `f2b92df` |
 | [r34](runs/r34/SUMMARY.md) | 2026-12-09 00:11 UTC | publish (from HF) | Tesla T4 | `f2b92df` |
@@ -34,7 +35,6 @@ Written automatically by `scripts/sync_results.py`. Never merge this branch into
 | [r40](runs/r40/SUMMARY.md) | 2026-11-22 23:31 UTC | eval 11 | Tesla T4 | `3249da9` |
 | [r39](runs/r39/SUMMARY.md) | 2026-11-22 23:31 UTC | eval 11 | Tesla T4 | `3249da9` |
 | [r38](runs/r38/SUMMARY.md) | 2026-11-22 23:30 UTC | eval 11 | Tesla T4 | `3249da9` |
-| [r37](runs/r37/SUMMARY.md) | 2026-11-22 23:30 UTC | eval 11 | Tesla T4 | `3249da9` |
 | [r19](runs/r19/SUMMARY.md) | 2026-10-15 06:08 UTC | tune | Tesla T4 | `3f12ce3` |
 | [r18](runs/r18/SUMMARY.md) | 2026-10-15 04:07 UTC | tune | Tesla T4 | `3f12ce3` |
 | [r09-smoke](runs/r09-smoke/SUMMARY.md) | 2026-10-07 19:06 UTC | plot | Tesla T4 | `494960f` |

@@ -4,6 +4,7 @@ Written automatically by `scripts/sync_results.py`. Never merge this branch into
 
 | run | updated | last stage | device | code |
 |---|---|---|---|---|
+| [r30](runs/r30/SUMMARY.md) | 2026-12-09 00:27 UTC | eval 12 | Tesla T4 | `f2b92df` |
 | [r29](runs/r29/SUMMARY.md) | 2026-12-09 00:27 UTC | eval 12 | Tesla T4 | `f2b92df` |
 | [r27](runs/r27/SUMMARY.md) | 2026-12-09 00:27 UTC | eval 12 | Tesla T4 | `f2b92df` |
 | [r25](runs/r25/SUMMARY.md) | 2026-12-09 00:27 UTC | eval 12 | Tesla T4 | `f2b92df` |
@@ -32,7 +33,6 @@ Written automatically by `scripts/sync_results.py`. Never merge this branch into
 | [r33](runs/r33/SUMMARY.md) | 2026-12-09 00:11 UTC | publish (from HF) | Tesla T4 | `f2b92df` |
 | [r32](runs/r32/SUMMARY.md) | 2026-12-09 00:11 UTC | publish (from HF) | Tesla T4 | `f2b92df` |
 | [r31](runs/r31/SUMMARY.md) | 2026-12-09 00:11 UTC | publish (from HF) | Tesla T4 | `f2b92df` |
-| [r30](runs/r30/SUMMARY.md) | 2026-12-09 00:11 UTC | publish (from HF) | Tesla T4 | `f2b92df` |
 | [sw1](runs/sw1/SUMMARY.md) | 2026-11-23 06:25 UTC | sweep bias0_s17 stopped | Tesla T4 | `3249da9` |
 | [rep1](runs/rep1/SUMMARY.md) | 2026-11-23 05:04 UTC | sweep nudge_s12 stopped | Tesla T4 | `3249da9` |
 | [r19](runs/r19/SUMMARY.md) | 2026-10-15 06:08 UTC | tune | Tesla T4 | `3f12ce3` |

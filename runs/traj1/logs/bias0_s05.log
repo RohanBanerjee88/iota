@@ -16,3 +16,23 @@
 [sweep] gated_linear step  7500 loss 0.253 bal 0.858 [assoc 0.715 state 1.000] exact 0.504 diff 1.00 * (3994s)
 [sweep] gated_linear step  8000 loss 0.246 bal 0.879 [assoc 0.758 state 1.000] exact 0.536 diff 1.00 * (4348s)
 [sweep] gated_linear step  8500 loss 0.199 bal 0.908 [assoc 0.815 state 1.000] exact 0.568 diff 1.00 * (4702s)
+[sweep] gated_linear step  9000 loss 0.187 bal 0.916 [assoc 0.832 state 1.000] exact 0.578 diff 1.00 * (5057s)
+[sweep] gated_linear BEST plateau_acc = 0.9162 -> /kaggle/working/iota/experiments/sweep/traj1/work/bias0_s05/bias0_s05
+  traj bias0_s05 step   500 recall=0.007 wrong_in_prompt=0.19 (chance 0.27) lift len=0.92 last=1.08 len_last=0.76 first=1.09 adjacent=1.10
+  traj bias0_s05 step  1000 recall=0.012 wrong_in_prompt=0.30 (chance 0.27) lift len=1.00 last=0.85 len_last=0.85 first=1.13 adjacent=0.93
+  traj bias0_s05 step  1500 recall=0.016 wrong_in_prompt=0.34 (chance 0.27) lift len=0.97 last=1.41 len_last=1.30 first=0.94 adjacent=1.22
+  traj bias0_s05 step  2000 recall=0.085 wrong_in_prompt=0.74 (chance 0.27) lift len=1.01 last=1.54 len_last=1.48 first=1.24 adjacent=0.88
+  traj bias0_s05 step  2500 recall=0.203 wrong_in_prompt=0.95 (chance 0.27) lift len=1.06 last=1.81 len_last=1.88 first=1.47 adjacent=1.17
+  traj bias0_s05 step  3000 recall=0.292 wrong_in_prompt=0.98 (chance 0.27) lift len=1.05 last=1.89 len_last=2.06 first=1.58 adjacent=0.93
+  traj bias0_s05 step  3500 recall=0.332 wrong_in_prompt=0.99 (chance 0.27) lift len=1.10 last=1.99 len_last=2.11 first=1.62 adjacent=1.04
+  traj bias0_s05 step  4000 recall=0.374 wrong_in_prompt=0.99 (chance 0.27) lift len=1.14 last=2.44 len_last=2.68 first=1.69 adjacent=1.07
+  traj bias0_s05 step  4500 recall=0.439 wrong_in_prompt=0.98 (chance 0.27) lift len=1.32 last=2.35 len_last=2.97 first=2.03 adjacent=1.05
+  traj bias0_s05 step  5000 recall=0.484 wrong_in_prompt=0.99 (chance 0.27) lift len=1.32 last=2.32 len_last=3.25 first=1.98 adjacent=1.17
+  traj bias0_s05 step  5500 recall=0.548 wrong_in_prompt=0.99 (chance 0.27) lift len=1.42 last=2.42 len_last=3.60 first=2.20 adjacent=1.29
+  traj bias0_s05 step  6000 recall=0.594 wrong_in_prompt=0.99 (chance 0.27) lift len=1.45 last=2.66 len_last=4.13 first=2.23 adjacent=1.07
+  traj bias0_s05 step  6500 recall=0.680 wrong_in_prompt=0.99 (chance 0.27) lift len=1.52 last=2.35 len_last=3.81 first=2.70 adjacent=1.00
+  traj bias0_s05 step  7000 recall=0.713 wrong_in_prompt=0.99 (chance 0.27) lift len=1.51 last=2.43 len_last=3.97 first=2.72 adjacent=1.23
+  traj bias0_s05 step  7500 recall=0.745 wrong_in_prompt=0.99 (chance 0.27) lift len=1.50 last=2.38 len_last=3.74 first=2.81 adjacent=1.10
+  traj bias0_s05 step  8000 recall=0.791 wrong_in_prompt=0.99 (chance 0.27) lift len=1.46 last=2.09 len_last=3.24 first=3.07 adjacent=1.07
+  traj bias0_s05 step  8500 recall=0.842 wrong_in_prompt=0.98 (chance 0.27) lift len=1.46 last=2.57 len_last=3.84 first=2.86 adjacent=1.09
+  traj bias0_s05 step  9000 recall=0.871 wrong_in_prompt=0.98 (chance 0.27) lift len=1.41 last=2.28 len_last=3.34 first=3.19 adjacent=1.14

@@ -1,7 +1,7 @@
 # iota run `r09`
 
-- **updated:** 2026-12-09 00:24 UTC (last stage: `eval 12`)
-- **code:** `f2b92df` on `claude/wonderful-ritchie-hbm5zn`
+- **updated:** 2026-12-09 00:56 UTC (last stage: `eval 4`)
+- **code:** `0bc3f55` on `claude/wonderful-ritchie-hbm5zn`
 - **device:** Tesla T4 · torch 2.10.0+cu128 · Kaggle Batch
 
 ## 1. Training (best checkpoint, full-difficulty held-out set)

@@ -3,3 +3,36 @@
 [sweep] gated_linear step  1000 loss 0.713 bal 0.169 [assoc 0.014 state 0.323] exact 0.108 diff 0.00 * (64s)
 [sweep] gated_linear step  1500 loss 1.070 bal 0.535 [assoc 0.075 state 0.994] exact 0.346 diff 0.25 * (128s)
 [sweep] gated_linear step  2000 loss 1.129 bal 0.560 [assoc 0.119 state 1.000] exact 0.358 diff 0.50 * (263s)
+[sweep] gated_linear step  2500 loss 0.990 bal 0.585 [assoc 0.170 state 1.000] exact 0.374 diff 0.75 * (477s)
+[sweep] gated_linear step  3000 loss 0.970 bal 0.612 [assoc 0.223 state 1.000] exact 0.382 diff 1.00 * (776s)
+[sweep] gated_linear step  3500 loss 0.863 bal 0.673 [assoc 0.346 state 1.000] exact 0.404 diff 1.00 * (1117s)
+[sweep] gated_linear step  4000 loss 0.666 bal 0.736 [assoc 0.472 state 1.000] exact 0.434 diff 1.00 * (1459s)
+[sweep] gated_linear step  4500 loss 0.635 bal 0.766 [assoc 0.531 state 1.000] exact 0.450 diff 1.00 * (1801s)
+[sweep] gated_linear step  5000 loss 0.440 bal 0.808 [assoc 0.616 state 1.000] exact 0.494 diff 1.00 * (2143s)
+[sweep] gated_linear step  5500 loss 0.357 bal 0.844 [assoc 0.689 state 1.000] exact 0.522 diff 1.00 * (2485s)
+[sweep] gated_linear step  6000 loss 0.322 bal 0.873 [assoc 0.747 state 1.000] exact 0.554 diff 1.00 * (2826s)
+[sweep] gated_linear step  6500 loss 0.247 bal 0.888 [assoc 0.775 state 1.000] exact 0.546 diff 1.00 * (3168s)
+[sweep] gated_linear step  7000 loss 0.220 bal 0.910 [assoc 0.820 state 1.000] exact 0.630 diff 1.00 * (3510s)
+[sweep] gated_linear step  7500 loss 0.124 bal 0.921 [assoc 0.841 state 1.000] exact 0.632 diff 1.00 * (3851s)
+[sweep] gated_linear step  8000 loss 0.115 bal 0.931 [assoc 0.861 state 1.000] exact 0.660 diff 1.00 * (4193s)
+[sweep] gated_linear step  8500 loss 0.112 bal 0.947 [assoc 0.894 state 1.000] exact 0.708 diff 1.00 * (4535s)
+[sweep] gated_linear step  9000 loss 0.057 bal 0.955 [assoc 0.910 state 1.000] exact 0.734 diff 1.00 * (4876s)
+[sweep] gated_linear BEST plateau_acc = 0.9550 -> /kaggle/working/iota/experiments/sweep/traj1/work/nudge_s09/nudge_s09
+  traj nudge_s09 step   500 recall=0.012 wrong_in_prompt=0.30 (chance 0.27) lift len=1.06 last=1.12 len_last=1.29 first=0.87 adjacent=0.91
+  traj nudge_s09 step  1000 recall=0.009 wrong_in_prompt=0.33 (chance 0.27) lift len=1.02 last=1.01 len_last=0.92 first=0.96 adjacent=0.90
+  traj nudge_s09 step  1500 recall=0.051 wrong_in_prompt=0.65 (chance 0.27) lift len=1.00 last=1.52 len_last=1.51 first=0.90 adjacent=0.99
+  traj nudge_s09 step  2000 recall=0.072 wrong_in_prompt=0.82 (chance 0.27) lift len=1.01 last=1.84 len_last=1.85 first=0.97 adjacent=1.03
+  traj nudge_s09 step  2500 recall=0.119 wrong_in_prompt=0.91 (chance 0.27) lift len=1.04 last=2.59 len_last=2.82 first=0.94 adjacent=1.12
+  traj nudge_s09 step  3000 recall=0.190 wrong_in_prompt=0.95 (chance 0.27) lift len=1.07 last=3.09 len_last=3.42 first=0.86 adjacent=0.87
+  traj nudge_s09 step  3500 recall=0.289 wrong_in_prompt=0.98 (chance 0.27) lift len=1.05 last=3.84 len_last=4.19 first=0.87 adjacent=1.08
+  traj nudge_s09 step  4000 recall=0.442 wrong_in_prompt=0.99 (chance 0.27) lift len=1.10 last=4.23 len_last=4.91 first=0.86 adjacent=1.02
+  traj nudge_s09 step  4500 recall=0.544 wrong_in_prompt=0.98 (chance 0.27) lift len=1.19 last=4.35 len_last=5.32 first=1.11 adjacent=1.09
+  traj nudge_s09 step  5000 recall=0.649 wrong_in_prompt=0.98 (chance 0.27) lift len=1.24 last=4.44 len_last=5.84 first=1.24 adjacent=0.99
+  traj nudge_s09 step  5500 recall=0.708 wrong_in_prompt=0.97 (chance 0.27) lift len=1.30 last=4.29 len_last=5.67 first=1.48 adjacent=1.05
+  traj nudge_s09 step  6000 recall=0.763 wrong_in_prompt=0.99 (chance 0.27) lift len=1.32 last=4.39 len_last=6.12 first=1.50 adjacent=0.82
+  traj nudge_s09 step  6500 recall=0.817 wrong_in_prompt=0.98 (chance 0.27) lift len=1.31 last=4.17 len_last=5.57 first=1.64 adjacent=0.95
+  traj nudge_s09 step  7000 recall=0.857 wrong_in_prompt=0.97 (chance 0.27) lift len=1.32 last=4.07 len_last=5.56 first=1.67 adjacent=0.93
+  traj nudge_s09 step  7500 recall=0.878 wrong_in_prompt=0.98 (chance 0.27) lift len=1.32 last=3.76 len_last=5.14 first=1.83 adjacent=1.09
+  traj nudge_s09 step  8000 recall=0.896 wrong_in_prompt=0.97 (chance 0.27) lift len=1.32 last=4.06 len_last=5.44 first=1.78 adjacent=0.57
+  traj nudge_s09 step  8500 recall=0.923 wrong_in_prompt=0.96 (chance 0.27) lift len=1.33 last=3.88 len_last=5.01 first=1.86 adjacent=0.75
+  traj nudge_s09 step  9000 recall=0.938 wrong_in_prompt=0.96 (chance 0.27) lift len=1.39 last=4.08 len_last=5.64 first=1.84 adjacent=0.80

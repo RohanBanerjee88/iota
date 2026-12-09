@@ -1,6 +1,6 @@
 # iota run `r09`
 
-- **updated:** 2026-12-09 00:09 UTC (last stage: `eval 4`)
+- **updated:** 2026-12-09 00:09 UTC (last stage: `publish (from HF)`)
 - **code:** `f2b92df` on `claude/wonderful-ritchie-hbm5zn`
 - **device:** Tesla T4 · torch 2.10.0+cu128 · Kaggle Batch
 

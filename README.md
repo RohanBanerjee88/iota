@@ -4,7 +4,7 @@ Written automatically by `scripts/sync_results.py`. Never merge this branch into
 
 | run | updated | last stage | device | code |
 |---|---|---|---|---|
-| [r09](runs/r09/SUMMARY.md) | 2026-12-09 00:09 UTC | eval 4 | Tesla T4 | `f2b92df` |
+| [r09](runs/r09/SUMMARY.md) | 2026-12-09 00:09 UTC | publish (from HF) | Tesla T4 | `f2b92df` |
 | [r08](runs/r08/SUMMARY.md) | 2026-12-09 00:09 UTC | publish (from HF) | Tesla T4 | `f2b92df` |
 | [r07](runs/r07/SUMMARY.md) | 2026-12-09 00:09 UTC | publish (from HF) | Tesla T4 | `f2b92df` |
 | [r06](runs/r06/SUMMARY.md) | 2026-12-09 00:09 UTC | publish (from HF) | Tesla T4 | `f2b92df` |

@@ -1,6 +1,6 @@
 # iota run `r33`
 
-- **updated:** 2026-12-09 00:11 UTC (last stage: `publish (from HF)`)
+- **updated:** 2026-12-09 00:28 UTC (last stage: `eval 12`)
 - **code:** `f2b92df` on `claude/wonderful-ritchie-hbm5zn`
 - **device:** Tesla T4 · torch 2.10.0+cu128 · Kaggle Batch
 
@@ -124,6 +124,18 @@ Per-query recall by how many facts were written AFTER the queried one (0 = the l
 | 32 | 289 | 0.178 | 5.7 | 0.173 | 0.172 | 0.183 | 0.00 | 0.72 |
 | 64 | 386 | 0.055 | 3.5 | 0.036 | 0.063 | 0.055 | 0.00 | 1.00 |
 | 128 | 773 | 0.027 | 3.5 | 0.014 | 0.029 | 0.027 | 0.00 | 1.00 |
+
+## 4j. Whose value does a wrong answer give (Pass 12)
+
+Each query's two-digit answer is decoded (second digit conditioned on the model's own first digit). For wrong answers: how often the value is another fact's value (vs chance), and, when it is, how much more often than chance that fact's key shares the queried key's digit count / last digit / both / first digit, or sits next to it in the definitions (lift = 1 is chance).
+
+**gated_linear**
+
+| facts | recall | 1 / 2 / 3-digit keys | wrong = another fact's value (chance) | lift: len | last | len+last | first | adjacent |
+|---:|---:|---|---|---:|---:|---:|---:|---:|
+| 8 | 0.465 | 0.78 / 0.46 / 0.38 | 0.87 (0.07) | 1.26 | 1.01 | 1.34 | 0.99 | 0.97 |
+| 32 | 0.135 | 0.35 / 0.13 / 0.08 | 0.97 (0.28) | 1.23 | 1.07 | 1.40 | 1.05 | 1.05 |
+| 64 | 0.037 | 0.05 / 0.04 / 0.02 | 0.93 (0.48) | 1.17 | 1.08 | 1.33 | 0.95 | 1.09 |
 
 ## 5. Prefill cost (one forward pass, batch 1; mostly kernel quality)
 

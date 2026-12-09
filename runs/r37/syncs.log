@@ -5,3 +5,4 @@
 2026-10-25 17:12 UTC  stage=eval 8,9,10  code=45e8d0d  files=12
 2026-11-22 23:30 UTC  stage=eval 11  code=3249da9  files=3
 2026-12-09 00:11 UTC  stage=publish (from HF)  code=f2b92df  files=0
+2026-12-09 00:29 UTC  stage=eval 12  code=f2b92df  files=3

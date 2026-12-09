@@ -121,7 +121,8 @@ Then a second model scale.
 |---|---|---|---|---|---|
 | r33, r34 | 2026-10-19 | `09602bd` | lowlr_s3 ✅ (+ pass 8, 9, 10) | seed 3, lr 7.5e-4: bias 2 0.17 @32 (stall from 3k), bias 0 0.90 | the flip does not hold (gap −0.72); at 7.5e-4 no consistent sign, stalls 2/4 (bias 2) vs 1/4 (bias 0); bias 2 leads at 1.5k steps in all 7 runs |
 | r37, r38 | 2026-10-26 | `45e8d0d` | std_s3 ✅ (+ pass 8, 9, 10) | seed 3, lr 1.5e-3: bias 2 0.955 @32, 0.80 @64 (best GLA yet); bias 0 0.225 @32 (near-chance until 6k, then a plateau at 0.25; control drops to 0.11 at 4096 tokens) | the standard-lr result does not hold at seed 3; 9-pair gap −0.20 (t ≈ −1.2), learned 3/9 vs 7/9 (p ≈ 0.15): the init effect on final recall is not established |
-| Session B | — | `iota/attribution.py`, `train.snapshot_every`, `seed_sweep --snapshot-every` | prepared | pass 12 (whose value a wrong answer gives) on 29 runs; `traj1` = rep1's bias-0 / nudged twins on seeds 5, 8, 9, 12 with pass 12 every 500 steps | notebook `PLAN="sessB"` (cells 9b, 9e), ~7.5 h |
+| pass 12 | 2026-12-09 | `f2b92df` | pass 12 on 29 runs ✅ (`PLAN="audit"`, 10 min) | 92–100% of wrong answers are another fact's value; the "digit count + last digit" code is rejected (share 0.10–0.18, predicted ~0.9); exploratory: runs address memory by key length or by last digit, and length-only addressing goes with the stalls and the 2-digit dip | traj1 (still to run): which feature does each twin commit to, and when? |
+| Session B | — | `iota/attribution.py`, `train.snapshot_every`, `seed_sweep --snapshot-every` | ran ~2026-12, nothing published (expired `GH_TOKEN`); pass 12 never reached HF either | — | pass 12 re-run on its own (above); traj1 to re-run |
 | Session A | 2026-11-23 | `3249da9` | pass 11 on 29 runs ✅; rep1 (8 jobs) ✅; sw1 `bias0_s17` ✅ | exact reruns bitwise identical; a 0.001 gate-bias nudge flips the outcome on 4/4 seeds; final sweep 18/25 vs 18/25; recall is flat in position and distance but depends on the key's digits (in-between models ≈ "digit count + last digit" code) | Session B: whose value a wrong answer gives, and watching the key code form |
 | Session A (prep) | — | `iota/retrieval.py`, `configs/nudge/bias0/` | prepared | pass 11 (which facts are retrievable) on 29 runs / ~41 checkpoints; `rep1` = bias 0 rerun exactly and nudged by 0.001 on seeds 5, 8, 9, 12; sw1 `bias0_s17` | notebook `PLAN="sessA"` (cells 9b, 9e), ~9 h |
 | sw1 (seeds 11–24) | 2026-11-12 | `ccef679` | sweep sessions 2–3 ✅ (27 jobs; `bias0_s17` not started) | seeds 0–24 pooled: on track 17/24 (bias 0) vs 18/25 (bias 2), p = 1.0; early head start for bias 2 at 1.5k only | the init question is answered (no detectable effect); turn to what the stall is |
@@ -164,6 +165,61 @@ How to read a run: open `runs/<id>/SUMMARY.md` on the `kaggle-results` branch. C
 the figure is not trustworthy.
 
 ## Timeline
+
+**2026-12-09 — Pass 12: wrong answers are wrong facts, and the key-code hypothesis is rejected.** Re-run on its
+own (`PLAN = "audit"`, ~10 min) after Session B published nothing: pass 12 was not on HF for any run either, so
+Session B never reached it. All 29 runs published (`runs/<id>/pass12_attribution.csv`, SUMMARY section 4j). Note:
+r04, r07, r08 and r09 share one transformer checkpoint, so there are 3 distinct transformers.
+
+*Pre-registered readings (2026-11-23), at 32 facts:*
+- **In-between models (r11, r17, r29, r35): half holds, and the hypothesis is rejected.** Wrong answers are another
+  fact's value 1.00 / 0.99 / 0.97 / 0.96 of the time (chance 0.27–0.28): ≥ 2× chance ✓. The "digit count + last
+  digit" lift is 1.80 / 3.34 / 3.07 / 2.25, below the ≥ 5 required in all four ✗. In shares: only 10–18% of
+  confusions are with a fact whose key shares digit count and last digit (baseline 6%). Under the hard-code
+  hypothesis almost all of them would be. Pass 11's 0.54 = 0.54 fit for r35 was a coincidence of the marginals.
+- **Stalled models (r08, r13, r32, r33, r38): holds, mostly.** Other fact's value 0.92–1.00 (chance 0.28) ✓;
+  digit-count lift 1.62 / 1.05 / 1.60 / 1.23 / 1.28, all > 1 ✓ (r13 barely); "digit count + last digit" lift
+  lower than in the in-between models on average (1.68 vs 2.62) ✓, though r13 (1.93) and r38 (2.02) exceed r11
+  (1.80).
+
+*What does hold, in every architecture:* a wrong answer is almost never a made-up value. It is another fact's value
+92–100% of the time at 32 facts (chance 0.27), in stalled and learned GLAs, transformers and the r07 hybrid alike.
+Models fail by retrieving the wrong fact, not by failing to retrieve. (Necessary but not sufficient for an
+"addressing" account: a model that copies a random fact's value would also score ~1.0.)
+
+*Exploratory (not pre-registered): which key feature a model addresses memory with.* For each model, the
+selectivity of its confusions for a feature is S = (share − baseline) / (1 − baseline): 0 = confused facts are
+random, 1 = always share the feature. Two features dominate, and models split on them:
+
+| addressing | models (S_len / S_last at 32 facts) | recall by key length 1 / 2 / 3 digits |
+|---|---|---|
+| last digit, length-blind | all 3 transformers (−0.19 to −0.15 / 0.60–0.83); r07 GLA and hybrid (−0.04 / 0.61, −0.05 / 0.57); GLA r09 (−0.08 / 0.38), r34 (0.03 / 0.42), r16 (0.10 / 0.37), r14 (0.08 / 0.48) | flat: transformer r04 0.89 / 0.86 / 0.80, r07 0.38 / 0.34 / 0.35, r09 0.85 / 0.86 / 0.86, r34 0.95 / 0.89 / 0.87 (exceptions r14, r16) |
+| length, last-digit-blind | stalled r08 (0.82 / −0.01), r32 (0.84 / 0.00); in-between r17 (0.83 / 0.11), r11 (0.53 / 0.04), r15 (0.61 / 0.04), r35 (0.40 / 0.08); learned r05 (0.69 / 0.06) | 2-digit dip: r08 0.40 / 0.08 / 0.21, r32 0.47 / 0.14 / 0.37, r11 0.88 / 0.39 / 0.70, r17 0.48 / 0.17 / 0.62 (exception r05, 0.96 / 0.92 / 0.95) |
+| both | r31 (0.79 / 0.51), r36 (0.82 / 0.34), r10 (0.65 / 0.25), most other learners | mild dip or flat |
+| neither | stalled r13 (0.06 / 0.08), r33 (0.28 / 0.01) | low everywhere |
+
+- Across all 32 models with ≥ 200 confusions, S_len − S_last correlates with the 2-digit dip (2-digit recall over
+  the mean of 1- and 3-digit): Spearman −0.60 (GLA only, n = 28: −0.49). In GLAs, S_last tracks recall weakly
+  (Spearman 0.35); S_len does not (−0.02).
+- Reading: the key-length profile in pass 11 is a by-product of the addressing feature. A model that sorts keys by
+  length but cannot separate keys within a length suffers on the crowded class (90 of 128 keys have 2 digits); a
+  model that matches the last digit sees about 13 keys per class at every length, so its recall is flat. The
+  transformer addresses by last digit. The two clean stalls on length-only addressing (r08, r32) and the in-between
+  runs mostly do too; r13 and r33 barely address at all.
+- A one-parameter crowding law (recall = 1 / (1 + ε · same-length competitors)) does NOT fit across 8 / 32 / 64
+  facts (it underpredicts r11 at 32 facts by 0.5), so the crowding account is qualitative only.
+- Caveats: post hoc, with two features picked from six relations; learned models' shares rest on a few hundred
+  confusions (r39: 52, excluded); the transformers are 3 checkpoints.
+
+*Readings added for traj1, fixed before it runs* (in addition to the 2026-11-23 ones). For each seed's twin pair
+(one learner, one staller in rep1):
+- At 9k the staller's S_last is below the learner's in ≥ 3 of 4 pairs.
+- At 9k the staller's S_len ≥ its S_last in ≥ 3 of 4 pairs.
+- Report, per pair, the first snapshot where the twins' S_last differ by > 0.1, against the first snapshot where
+  their held-out recall differs by > 0.1 (rep1: 1.5k–2k). If addressing diverges first, the feature a run picks
+  decides its outcome; if recall diverges first, the feature is a consequence.
+If either directional reading fails, the addressing account does not explain the lottery and stays a description of
+the end states.
 
 **2026-12-08 — Session B ran, but GitHub was unreachable (expired `GH_TOKEN`); re-publish without retraining.**
 Nothing from Session B reached the results branch: its last commit is still sw1's `bias0_s17` (2026-11-23). The

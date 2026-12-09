@@ -1,0 +1,15 @@
+
+##### eval_p12 started 2026-12-09 00:25:02 UTC argv=--stage eval --passes 12 --n 500 --repo BanerjeeRohan44/iota-r12 --run-id r12
+
+### STAGE eval  (passes [12], device=cuda)
+
+  [hf] pulled gated_linear_sweep.safetensors
+  [hf] pulled gated_linear_sweep.json
+  loaded gated_linear_sweep (trained 15000 steps)
+
+--- pass 12 -> experiments/results/pass12_attribution.csv
+  pass12 gated_linear_sweep nb=8   recall=0.990 wrong_in_prompt=0.71 (chance 0.07) lift len=1.82 last=1.69 len_last=3.50 first=2.13 adjacent=1.26
+  pass12 gated_linear_sweep nb=32  recall=0.888 wrong_in_prompt=0.75 (chance 0.28) lift len=1.67 last=2.66 len_last=4.95 first=2.37 adjacent=0.86
+  pass12 gated_linear_sweep nb=64  recall=0.642 wrong_in_prompt=0.81 (chance 0.48) lift len=1.50 last=2.24 len_last=3.93 first=2.07 adjacent=0.89
+wrote experiments/results/pass12_attribution.csv (3 rows)
+  [hf] pushed pass12_attribution.csv

@@ -4,7 +4,7 @@ Written automatically by `scripts/sync_results.py`. Never merge this branch into
 
 | run | updated | last stage | device | code |
 |---|---|---|---|---|
-| [traj1](runs/traj1/SUMMARY.md) | 2026-12-09 03:40 UTC | sweep bias0_s08 stopped | Tesla T4 | `0bc3f55` |
+| [traj1](runs/traj1/SUMMARY.md) | 2026-12-09 03:46 UTC | sweep nudge_s08 stopped | Tesla T4 | `0bc3f55` |
 | [r09](runs/r09/SUMMARY.md) | 2026-12-09 00:56 UTC | eval 4 | Tesla T4 | `0bc3f55` |
 | [r40](runs/r40/SUMMARY.md) | 2026-12-09 00:30 UTC | eval 12 | Tesla T4 | `f2b92df` |
 | [r39](runs/r39/SUMMARY.md) | 2026-12-09 00:30 UTC | eval 12 | Tesla T4 | `f2b92df` |

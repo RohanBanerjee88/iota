@@ -121,6 +121,7 @@ Then a second model scale.
 |---|---|---|---|---|---|
 | r33, r34 | 2026-10-19 | `09602bd` | lowlr_s3 ✅ (+ pass 8, 9, 10) | seed 3, lr 7.5e-4: bias 2 0.17 @32 (stall from 3k), bias 0 0.90 | the flip does not hold (gap −0.72); at 7.5e-4 no consistent sign, stalls 2/4 (bias 2) vs 1/4 (bias 0); bias 2 leads at 1.5k steps in all 7 runs |
 | r37, r38 | 2026-10-26 | `45e8d0d` | std_s3 ✅ (+ pass 8, 9, 10) | seed 3, lr 1.5e-3: bias 2 0.955 @32, 0.80 @64 (best GLA yet); bias 0 0.225 @32 (near-chance until 6k, then a plateau at 0.25; control drops to 0.11 at 4096 tokens) | the standard-lr result does not hold at seed 3; 9-pair gap −0.20 (t ≈ −1.2), learned 3/9 vs 7/9 (p ≈ 0.15): the init effect on final recall is not established |
+| traj1 | 2026-12-09 | `0bc3f55` | traj1 ✅ (8 jobs, 2 at once, ~4.6 h) | all 8 curves identical to rep1 / sw1; stallers have zero last-digit selectivity at every snapshot (max 0.03 of 72), every learner develops it by 2–3.5k; stallers turn to length-only addressing only 2.5–5k after the split; learners skip the coarse stage in 3 of 4 | the outcome is whether a run acquires digit matching in the 2–3.5k window; next: what in the network decides that |
 | pass 12 | 2026-12-09 | `f2b92df` | pass 12 on 29 runs ✅ (`PLAN="audit"`, 10 min) | 92–100% of wrong answers are another fact's value; the "digit count + last digit" code is rejected (share 0.10–0.18, predicted ~0.9); exploratory: runs address memory by key length or by last digit, and length-only addressing goes with the stalls and the 2-digit dip | traj1 (still to run): which feature does each twin commit to, and when? |
 | Session B | — | `iota/attribution.py`, `train.snapshot_every`, `seed_sweep --snapshot-every` | ran ~2026-12, nothing published (expired `GH_TOKEN`); pass 12 never reached HF either | — | pass 12 re-run on its own (above); traj1 to re-run |
 | Session A | 2026-11-23 | `3249da9` | pass 11 on 29 runs ✅; rep1 (8 jobs) ✅; sw1 `bias0_s17` ✅ | exact reruns bitwise identical; a 0.001 gate-bias nudge flips the outcome on 4/4 seeds; final sweep 18/25 vs 18/25; recall is flat in position and distance but depends on the key's digits (in-between models ≈ "digit count + last digit" code) | Session B: whose value a wrong answer gives, and watching the key code form |
@@ -165,6 +166,56 @@ How to read a run: open `runs/<id>/SUMMARY.md` on the `kaggle-results` branch. C
 the figure is not trustworthy.
 
 ## Timeline
+
+**2026-12-09 — traj1: stalled runs never learn to match key digits; length-only addressing comes later.** All 8
+jobs published (`runs/traj1/`, ~4.6 h with 2 at once). Each is one of rep1's twins (bias 0, and bias nudged by
+0.001) on seeds 5, 8, 9, 12, with pass 12 at 32 facts (200 prompts) on a snapshot every 500 steps
+(`<job>_trajectory.csv`). Learners: bias 0 on seeds 5 and 8, nudged on 9 and 12; the other twin stalls.
+
+*Pre-registered readings:*
+- **Determinism ✓.** All 8 held-out curves equal rep1's at all 18 evals (max difference 0.00000), and the 4 bias-0
+  runs equal sw1's too. Third bitwise reproduction; saving snapshots did not change training.
+- **Staller's last-digit selectivity below the learner's at 9k: 4 of 4 ✓** (S_last 0.00 vs 0.14, −0.01 vs 0.32,
+  −0.01 vs 0.37, −0.01 vs 0.64 for seeds 5, 8, 9, 12).
+- **Staller's S_len ≥ its S_last at 9k: 4 of 4 ✓** (0.49, 0.52, 0.83, 0.82 vs ≈ 0).
+- **Timing (report only): no consistent order.** First snapshot where the twins differ by > 0.1:
+
+  | seed | held-out recall | S_last | staller's S_len reaches 0.3 |
+  |---:|---:|---:|---:|
+  | 5 | 2.5k | 3.5k | 7k |
+  | 8 | 2k | 2k | 4.5k |
+  | 9 | 3k | 2.5k | 6k |
+  | 12 | 2.5k | 3k | 6k |
+
+  Addressing first once, together once, recall first twice. At 500-step resolution the two splits are
+  indistinguishable, so this cannot say whether the feature causes the outcome or comes with it.
+- **"Learners pass through a coarse stage (2-digit / 1-digit recall < 0.5) before catching up": fails, 1 of 4**
+  (only seed 9, 0.43 at 3k). Learners mostly gain on all key lengths together.
+- **"Stallers stay at the coarse stage": half.** They END there (2-digit / 1-digit 0.18–0.28 at 9k) but do not
+  start there. Their ratio is ~1 until length sorting appears, 2.5–5k after the split.
+
+*What the trajectories show:*
+- **Stalled runs never acquire any last-digit selectivity.** S_last stays in [−0.02, +0.03] at all 72 staller
+  snapshots, while every learner passes 0.1 by 2–3.5k (peaks 0.18, 0.39, 0.39, 0.67). This matches the end-state
+  survey: the clean stalls r08 and r32 have S_last 0.00.
+- **Length-only addressing is a late fallback, not an early trap.** Stallers first sit with no key feature at all
+  (S_len and S_last ≈ 0) while their twin takes off. Only later (4.5k–7k) do they sort by length, which lifts the
+  three non-chance stallers from ~0.05 to 0.18–0.19 held-out recall and creates the 2-digit dip. Seed 5's staller
+  sorts by length (0.49) but stays near chance (0.04). The pass-12 reading "stalls are length-only addressing"
+  describes where stallers end up, not why they stall.
+- **Learners take different routes.** Seed 8: last digit only (S_len ≈ 0 throughout, like the transformer).
+  Seeds 9 and 12: last digit first, then length too. Seed 5: length plus first digit, little last digit (0.14).
+  Every learner develops some within-length digit feature; no staller does.
+- **Wrong answers become wrong facts in both twins.** The other-fact share rises from chance (~0.3) to 0.9–1.0 by
+  2.5–3k in learners and in three of the four stallers (seed 5's staller: 0.4–0.5). Copying some fact's value is
+  learned either way; what differs is whether the copied fact is chosen by its key's digits.
+
+*Reading.* The lottery is decided in a ~2–3.5k window right after the easy phase: either the run learns to match
+the query's digits against the stored keys, or it never does within 9k and later settles on length. Which happens
+is chaotic (a 0.001 nudge flips it) but deterministic. Open: what in the network decides it. Candidates: layer 0
+learning to reset at fact boundaries (pass 9/10: recall depends on its timing in every trained model), or how the
+key digits enter the short convolution. traj1 deleted its snapshots, so answering this needs new runs that keep
+fine-grained snapshots over 1k–4k.
 
 **2026-12-09 — Pass 12: wrong answers are wrong facts, and the key-code hypothesis is rejected.** Re-run on its
 own (`PLAN = "audit"`, ~10 min) after Session B published nothing: pass 12 was not on HF for any run either, so

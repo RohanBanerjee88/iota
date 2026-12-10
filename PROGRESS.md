@@ -121,7 +121,7 @@ Then a second model scale.
 |---|---|---|---|---|---|
 | r33, r34 | 2026-10-19 | `09602bd` | lowlr_s3 ✅ (+ pass 8, 9, 10) | seed 3, lr 7.5e-4: bias 2 0.17 @32 (stall from 3k), bias 0 0.90 | the flip does not hold (gap −0.72); at 7.5e-4 no consistent sign, stalls 2/4 (bias 2) vs 1/4 (bias 0); bias 2 leads at 1.5k steps in all 7 runs |
 | r37, r38 | 2026-10-26 | `45e8d0d` | std_s3 ✅ (+ pass 8, 9, 10) | seed 3, lr 1.5e-3: bias 2 0.955 @32, 0.80 @64 (best GLA yet); bias 0 0.225 @32 (near-chance until 6k, then a plateau at 0.25; control drops to 0.11 at 4096 tokens) | the standard-lr result does not hold at seed 3; 9-pair gap −0.20 (t ≈ −1.2), learned 3/9 vs 7/9 (p ≈ 0.15): the init effect on final recall is not established |
-| traj1 | 2026-12-09 | `0bc3f55` | traj1 ✅ (8 jobs, 2 at once, ~4.6 h) | all 8 curves identical to rep1 / sw1; stallers have zero last-digit selectivity at every snapshot (max 0.03 of 72), every learner develops it by 2–3.5k; stallers turn to length-only addressing only 2.5–5k after the split; learners skip the coarse stage in 3 of 4 | the outcome is whether a run acquires digit matching in the 2–3.5k window; next: what in the network decides that |
+| traj1 | 2026-12-09 | `0bc3f55` | traj1 ✅ (8 jobs, 2 at once, ~5.7 h) | all 8 curves identical to rep1 / sw1; stallers have zero last-digit selectivity at every snapshot (max 0.03 of 72), every learner develops it by 2–3.5k; stallers turn to length-only addressing only 2.5–5k after the split; learners skip the coarse stage in 3 of 4 | the outcome is whether a run acquires digit matching in the 2–3.5k window; next: what in the network decides that |
 | pass 12 | 2026-12-09 | `f2b92df` | pass 12 on 29 runs ✅ (`PLAN="audit"`, 10 min) | 92–100% of wrong answers are another fact's value; the "digit count + last digit" code is rejected (share 0.10–0.18, predicted ~0.9); exploratory: runs address memory by key length or by last digit, and length-only addressing goes with the stalls and the 2-digit dip | traj1 (still to run): which feature does each twin commit to, and when? |
 | Session B | — | `iota/attribution.py`, `train.snapshot_every`, `seed_sweep --snapshot-every` | ran ~2026-12, nothing published (expired `GH_TOKEN`); pass 12 never reached HF either | — | pass 12 re-run on its own (above); traj1 to re-run |
 | Session A | 2026-11-23 | `3249da9` | pass 11 on 29 runs ✅; rep1 (8 jobs) ✅; sw1 `bias0_s17` ✅ | exact reruns bitwise identical; a 0.001 gate-bias nudge flips the outcome on 4/4 seeds; final sweep 18/25 vs 18/25; recall is flat in position and distance but depends on the key's digits (in-between models ≈ "digit count + last digit" code) | Session B: whose value a wrong answer gives, and watching the key code form |
@@ -168,7 +168,7 @@ the figure is not trustworthy.
 ## Timeline
 
 **2026-12-09 — traj1: stalled runs never learn to match key digits; length-only addressing comes later.** All 8
-jobs published (`runs/traj1/`, ~4.6 h with 2 at once). Each is one of rep1's twins (bias 0, and bias nudged by
+jobs published (`runs/traj1/`, ~5.7 h with 2 at once). Each is one of rep1's twins (bias 0, and bias nudged by
 0.001) on seeds 5, 8, 9, 12, with pass 12 at 32 facts (200 prompts) on a snapshot every 500 steps
 (`<job>_trajectory.csv`). Learners: bias 0 on seeds 5 and 8, nudged on 9 and 12; the other twin stalls.
 

@@ -141,7 +141,11 @@ def train_sweep(cfg: Dict, smoke: bool = False) -> Dict:
     # curriculum ramp and the eval points still follow max_steps, so a run stopped at
     # N is the first N steps of the full run (used by scripts/seed_sweep.py).
     stop_at = min(max_steps, int(tcfg.get("stop_at", max_steps)))
-    snapshot_every = int(tcfg.get("snapshot_every", 0))   # save weights at these eval steps (seed sweep trajectories)
+    # Weight snapshots every `snapshot_every` steps inside [snapshot_from, snapshot_to] (seed sweep trajectories).
+    # Read-only on the model and the RNG, so a run with snapshots trains exactly like one without.
+    snapshot_every = int(tcfg.get("snapshot_every", 0))
+    snapshot_from = int(tcfg.get("snapshot_from", 0))
+    snapshot_to = int(tcfg.get("snapshot_to", stop_at))
 
     # Fixed held-out eval set at FULL difficulty (disjoint stream), built once. It is
     # the SAME for every seed, so replicate runs are scored on an identical yardstick.
@@ -178,6 +182,8 @@ def train_sweep(cfg: Dict, smoke: bool = False) -> Dict:
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), grad_clip)
         opt.step()
+        if snapshot_every and (step + 1) % snapshot_every == 0 and snapshot_from <= step + 1 <= snapshot_to:
+            _snapshot(model, run_name, step + 1)
 
         if (step + 1) % eval_every == 0 or step == max_steps - 1 or step == stop_at - 1:
             scores = teacher_forced_scores(model, eval_examples, tok.pad_id, device)
@@ -204,8 +210,6 @@ def train_sweep(cfg: Dict, smoke: bool = False) -> Dict:
             if improved:
                 best_acc, best_step = acc, step + 1
             _save_history(history, run_name, "running", best_step)
-            if snapshot_every and (step + 1) % snapshot_every == 0:
-                _snapshot(model, run_name, step + 1)
             if improved:
                 bad = 0
                 if not smoke:

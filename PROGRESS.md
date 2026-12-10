@@ -121,6 +121,7 @@ Then a second model scale.
 |---|---|---|---|---|---|
 | r33, r34 | 2026-10-19 | `09602bd` | lowlr_s3 ✅ (+ pass 8, 9, 10) | seed 3, lr 7.5e-4: bias 2 0.17 @32 (stall from 3k), bias 0 0.90 | the flip does not hold (gap −0.72); at 7.5e-4 no consistent sign, stalls 2/4 (bias 2) vs 1/4 (bias 0); bias 2 leads at 1.5k steps in all 7 runs |
 | r37, r38 | 2026-10-26 | `45e8d0d` | std_s3 ✅ (+ pass 8, 9, 10) | seed 3, lr 1.5e-3: bias 2 0.955 @32, 0.80 @64 (best GLA yet); bias 0 0.225 @32 (near-chance until 6k, then a plateau at 0.25; control drops to 0.11 at 4096 tokens) | the standard-lr result does not hold at seed 3; 9-pair gap −0.20 (t ≈ −1.2), learned 3/9 vs 7/9 (p ≈ 0.15): the init effect on final recall is not established |
+| traj2 | — | `iota/gatetraj.py`, `train.snapshot_from/_to`, `seed_sweep --gate-traj --keep-snapshots` | prepared | the rep1 twins (seeds 5, 8, 9, 12) to 4k, weights every 100 steps over 500–4000; pass 12 + layer-0 gate timing on each; weights kept in the session output | notebook `PLAN="sweep"` (cell 9e), ~3 h |
 | traj1 | 2026-12-09 | `0bc3f55` | traj1 ✅ (8 jobs, 2 at once, ~5.7 h) | all 8 curves identical to rep1 / sw1; stallers have zero last-digit selectivity at every snapshot (max 0.03 of 72), every learner develops it by 2–3.5k; stallers turn to length-only addressing only 2.5–5k after the split; learners skip the coarse stage in 3 of 4 | the outcome is whether a run acquires digit matching in the 2–3.5k window; next: what in the network decides that |
 | pass 12 | 2026-12-09 | `f2b92df` | pass 12 on 29 runs ✅ (`PLAN="audit"`, 10 min) | 92–100% of wrong answers are another fact's value; the "digit count + last digit" code is rejected (share 0.10–0.18, predicted ~0.9); exploratory: runs address memory by key length or by last digit, and length-only addressing goes with the stalls and the 2-digit dip | traj1 (still to run): which feature does each twin commit to, and when? |
 | Session B | — | `iota/attribution.py`, `train.snapshot_every`, `seed_sweep --snapshot-every` | ran ~2026-12, nothing published (expired `GH_TOKEN`); pass 12 never reached HF either | — | pass 12 re-run on its own (above); traj1 to re-run |
@@ -166,6 +167,34 @@ How to read a run: open `runs/<id>/SUMMARY.md` on the `kaggle-results` branch. C
 the figure is not trustworthy.
 
 ## Timeline
+
+**2026-12-10 — Prepared: traj2 (does layer 0 learn when to forget before the model learns digit matching?).**
+traj1 located the split in a ~2–3.5k window but saved too coarsely (every 500 steps) to order events, and deleted
+its weights. traj2 reruns the same four twin pairs (bias 0 and nudged by 0.001, seeds 5, 8, 9, 12) on the full 15k
+schedule stopped at 4k, so the first 4k steps are exactly traj1's.
+- **Snapshots every 100 steps over 500–4000** (36 per job): `train.snapshot_from` / `snapshot_to`. Snapshots are
+  now taken right after the optimizer step, independent of evals; a test checks that the eval history is unchanged.
+- **Per snapshot, on the same 200 prompts at 32 facts:** pass 12 (`<job>_trajectory.csv`, as traj1), and gate
+  timing (`iota/gatetraj.py`, `<job>_gates.csv`). Gate timing reports, for every GLA layer, log10 γ over the context
+  split by role (SET / key digits / "=" / value digits / filler). Its main number is **η²**: per head, the share
+  of the variance of log γ explained by role, averaged over heads. 0 means forgetting ignores the prompt's
+  structure; 1 means role sets it. It also reports the gate's std, how much of a value's write survives the context,
+  and, for layer 0, recall and the cost of shuffling layer 0's gates in time (pass 10's control, one permutation).
+- **The weights are kept** (`--keep-snapshots`, ~3 GB, never published) in the session's saved output under
+  `iota/experiments/sweep/traj2/snapshots/`, for follow-up tests without retraining.
+- 8 jobs, ~40 min each, 2 at once: ~3 h (notebook cell 9e, `PLAN = "sweep"`).
+
+Readings, fixed before the run (L0 = layer 0; S_last as in pass 12; per pair, learner vs staller as in traj1):
+- **Determinism:** each job's held-out evals at 500–4000 equal traj1's to 4 decimals. A mismatch voids the rest.
+- **Stallers lack layer-0 timing:** at 4k the learner's L0 η² is at least 1.5× the staller's in ≥ 3 of 4 pairs.
+- **Timing comes first in learners:** with t½(M) = the first snapshot at which M ≥ M(500) + ½ (M(4000) − M(500)),
+  t½(L0 η²) < t½(S_last) in ≥ 3 of 4 learners. A tie, or an L0 η² that does not rise over the window, counts against.
+- Reading them: both hold → layer 0 learns input-timed forgetting before digit matching, and stallers never learn
+  it (a candidate cause, to be tested by intervention on the kept snapshots). Only the first holds → layer-0 timing
+  comes with or after digit matching (a consequence). The first fails → layer-0 timing does not separate the twins
+  and the candidate is ruled out.
+- Shuffle cost, the other layers and the gate's std are reported without predictions (the shuffle cost is
+  mechanically ~0 while recall is near chance).
 
 **2026-12-09 — traj1: stalled runs never learn to match key digits; length-only addressing comes later.** All 8
 jobs published (`runs/traj1/`, ~5.7 h with 2 at once). Each is one of rep1's twins (bias 0, and bias nudged by

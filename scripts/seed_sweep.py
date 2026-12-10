@@ -18,8 +18,10 @@ eval), `<job>_meta.json` (gpu, seconds, status) and `logs/<job>.log`; plus SUMMA
 on every publish from ALL jobs there (earlier sessions included). Re-running skips jobs already published, so a
 session that times out loses only the jobs in progress; --budget-h stops launching jobs that would not finish.
 Weights are not kept (not needed for the success-rate question). With --snapshot-every N a job also saves its weights
-every N steps, runs pass 12 (iota/attribution.py) on each snapshot after training, publishes the result as
-`<job>_trajectory.csv` and deletes the snapshots.
+every N steps (inside --snapshot-from/--snapshot-to if given), runs pass 12 (iota/attribution.py) on each snapshot
+after training, publishes the result as `<job>_trajectory.csv` and deletes the snapshots. --gate-traj adds the gate
+timing of every GLA layer per snapshot (iota/gatetraj.py) as `<job>_gates.csv`; --keep-snapshots moves the weights to
+<out>/<sweep-id>/snapshots/<job>/ instead of deleting them (on Kaggle that is the session's saved output).
 
     python -m scripts.seed_sweep --sweep-id sw1 --seeds 5-10 --gpus 0,1 --stop-at 9000 --budget-h 11 \\
         --cells bias0=configs/zerow0/sweep_gated_linear.yaml,bias2=configs/bias2/sweep_gated_linear.yaml
@@ -236,12 +238,23 @@ def worker(job_path: str) -> int:
     tr.RESULTS_DIR = job["results_dir"]
     tr.train_sweep(job["cfg"], smoke=job["smoke"])
     traj = job.get("traj")
-    if traj:   # pass 12 on every snapshot, then drop the weights (they are not published)
+    if traj:   # pass 12 (and gate timing) on every snapshot; weights are never published
         from iota.attribution import trajectory
         name = job["cfg"]["train"]["run_name"]
-        trajectory(job["results_dir"], job["cfg"], name, job["cfg"]["train"]["device"], n=traj["n"],
+        dev = job["cfg"]["train"]["device"]
+        trajectory(job["results_dir"], job["cfg"], name, dev, n=traj["n"],
                    facts=traj["facts"], out_csv=os.path.join(job["results_dir"], f"{name}_trajectory.csv"))
-        shutil.rmtree(os.path.join(job["results_dir"], "snapshots"), ignore_errors=True)
+        if traj.get("gates"):
+            from iota.gatetraj import gate_trajectory
+            gate_trajectory(job["results_dir"], job["cfg"], name, dev, n=traj["n"], facts=traj["facts"],
+                            out_csv=os.path.join(job["results_dir"], f"{name}_gates.csv"))
+        snaps = os.path.join(job["results_dir"], "snapshots")
+        if traj.get("keep_dir") and os.path.isdir(snaps):   # kept in the session's saved output, not published
+            shutil.rmtree(traj["keep_dir"], ignore_errors=True)
+            os.makedirs(os.path.dirname(traj["keep_dir"]), exist_ok=True)
+            shutil.move(snaps, traj["keep_dir"])
+        else:
+            shutil.rmtree(snaps, ignore_errors=True)
     return 0
 
 
@@ -264,11 +277,16 @@ def _slots(gpus: str, per_gpu: int) -> List[str]:
     return [g for g in ids for _ in range(per_gpu)]
 
 
-def _job_cfg(path: str, seed: int, stop_at: int, run_name: str, device: str, snapshot_every: int = 0) -> Dict:
+def _job_cfg(path: str, seed: int, stop_at: int, run_name: str, device: str, snapshot_every: int = 0,
+             snapshot_from: int = 0, snapshot_to: int = 0) -> Dict:
     cfg = yaml.safe_load(open(path))
     cfg["train"] = dict(cfg.get("train", {}), seed=seed, stop_at=stop_at, run_name=run_name, device=device)
     if snapshot_every:
         cfg["train"]["snapshot_every"] = snapshot_every
+        if snapshot_from:
+            cfg["train"]["snapshot_from"] = snapshot_from
+        if snapshot_to:
+            cfg["train"]["snapshot_to"] = snapshot_to
     return cfg
 
 
@@ -316,9 +334,11 @@ def coordinate(args) -> int:
             work = os.path.join(root, "work", name)
             os.makedirs(work, exist_ok=True)
             cfg = _job_cfg(cells[cell], seed, args.stop_at, name, "cpu" if dev == "cpu" else "cuda",
-                           args.snapshot_every)
+                           args.snapshot_every, args.snapshot_from, args.snapshot_to)
             jp = os.path.join(work, "job.json")
-            traj = {"n": args.traj_n, "facts": args.traj_facts} if args.snapshot_every else None
+            traj = ({"n": args.traj_n, "facts": args.traj_facts, "gates": args.gate_traj,
+                     "keep_dir": os.path.join(root, "snapshots", name) if args.keep_snapshots else None}
+                    if args.snapshot_every else None)
             json.dump({"cfg": cfg, "results_dir": work, "smoke": args.smoke, "traj": traj}, open(jp, "w"))
             env = dict(os.environ, CUDA_VISIBLE_DEVICES="" if dev == "cpu" else dev,
                        OMP_NUM_THREADS=str(threads), MKL_NUM_THREADS=str(threads), PYTHONUNBUFFERED="1")
@@ -336,7 +356,7 @@ def coordinate(args) -> int:
             fh.close()
             secs = round(time.time() - t0)
             work = os.path.join(root, "work", name)
-            for f in (f"{name}_history.json", f"{name}.json", f"{name}_trajectory.csv"):
+            for f in (f"{name}_history.json", f"{name}.json", f"{name}_trajectory.csv", f"{name}_gates.csv"):
                 if os.path.exists(os.path.join(work, f)):
                     shutil.copy2(os.path.join(work, f), os.path.join(pub, f))
             hp = os.path.join(pub, f"{name}_history.json")
@@ -381,6 +401,12 @@ def main() -> int:
     ap.add_argument("--snapshot-every", type=int, default=0,
                     help="save weights every N steps (a multiple of eval_every) and publish pass 12 on each "
                          "snapshot as <job>_trajectory.csv")
+    ap.add_argument("--snapshot-from", type=int, default=0, help="first step to snapshot (with --snapshot-every)")
+    ap.add_argument("--snapshot-to", type=int, default=0, help="last step to snapshot (0 = the stop step)")
+    ap.add_argument("--gate-traj", action="store_true",
+                    help="also record gate timing per snapshot (iota/gatetraj.py) as <job>_gates.csv")
+    ap.add_argument("--keep-snapshots", action="store_true",
+                    help="keep the snapshot weights under <out>/<sweep-id>/snapshots/<job>/ (never published)")
     ap.add_argument("--traj-n", type=int, default=200, help="prompts per snapshot for the trajectory")
     ap.add_argument("--traj-facts", type=int, default=32, help="facts per prompt for the trajectory")
     ap.add_argument("--no-gh", action="store_true")

@@ -99,3 +99,12 @@ def test_sweep_writes_the_complete_history(tmp_path, monkeypatch):
     snap = json.load(open(tmp_path / "tiny_snap_history.json"))
     assert snap["eval_acc"] == h["eval_acc"]
     assert sorted(os.listdir(tmp_path / "snapshots")) == [f"tiny_snap_{s:05d}.safetensors" for s in (20, 40, 60)]
+
+    # A snapshot window between evals (traj2: every 100 steps over 500-4000) still leaves training unchanged.
+    cfg["train"] = dict(cfg["train"], run_name="tiny_win", stop_at=60, snapshot_every=5, snapshot_from=25,
+                        snapshot_to=45)
+    tr.train_sweep(cfg, smoke=True)
+    win = json.load(open(tmp_path / "tiny_win_history.json"))
+    assert win["eval_acc"] == h["eval_acc"]
+    assert sorted(f for f in os.listdir(tmp_path / "snapshots") if f.startswith("tiny_win")) == [
+        f"tiny_win_{s:05d}.safetensors" for s in (25, 30, 35, 40, 45)]

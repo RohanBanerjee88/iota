@@ -71,7 +71,8 @@ def test_sweep_runs_jobs_in_parallel_publishes_and_resumes(tmp_path):
     cmd = [sys.executable, "-m", "scripts.seed_sweep", "--sweep-id", "swT", "--seeds", "3",
            "--cells", f"bias0={tmp_path / 'a.yaml'},bias2={tmp_path / 'b.yaml'}", "--gpus", "cpu,cpu",
            "--stop-at", "20", "--smoke", "--poll", "0.5", "--out", str(tmp_path / "out"),
-           "--remote-url", f"file://{bare}", "--snapshot-every", "20", "--traj-n", "4", "--traj-facts", "8"]
+           "--remote-url", f"file://{bare}", "--snapshot-every", "10", "--snapshot-from", "20",
+           "--gate-traj", "--keep-snapshots", "--traj-n", "4", "--traj-facts", "8"]
     env = {k: v for k, v in os.environ.items() if k != "GH_TOKEN"}
     out = subprocess.run(cmd, cwd=REPO_ROOT, env=env, capture_output=True, text=True, timeout=600)
     assert out.returncode == 0, out.stdout + out.stderr
@@ -84,8 +85,13 @@ def test_sweep_runs_jobs_in_parallel_publishes_and_resumes(tmp_path):
         assert _git_show(bare, f"runs/swT/logs/{job}.log").returncode == 0
         assert _git_show(bare, f"runs/swT/{job}.safetensors").returncode != 0   # weights never published
         traj = _git_show(bare, f"runs/swT/{job}_trajectory.csv").stdout.splitlines()
-        assert traj[0].startswith("step,") and len(traj) == 2 and traj[1].startswith("20,")   # one snapshot, step 20
-    assert not os.path.exists(tmp_path / "out" / "swT" / "work" / "bias0_s03" / "snapshots")   # weights dropped
+        assert traj[0].startswith("step,") and len(traj) == 2 and traj[1].startswith("20,")   # window 20-20: one snapshot
+        gates = _git_show(bare, f"runs/swT/{job}_gates.csv").stdout.splitlines()
+        assert gates[0].startswith("step,layer,") and [g[:6] for g in gates[1:]] == ["20,L0,", "20,L1,"]
+        # --keep-snapshots: weights moved to the sweep folder (the session's output), never published
+        assert sorted(os.listdir(tmp_path / "out" / "swT" / "snapshots" / job)) == [f"{job}_00020.safetensors"]
+    assert not os.path.exists(tmp_path / "out" / "swT" / "work" / "bias0_s03" / "snapshots")
+    assert not any("safetensors" in f for f in os.listdir(tmp_path / "out" / "swT" / "pub"))
     assert "| bias2 |" in _git_show(bare, "runs/swT/SUMMARY.md").stdout
     assert _git_show(bare, "runs/swT/sweep.csv").stdout.count("\n") == 3
 

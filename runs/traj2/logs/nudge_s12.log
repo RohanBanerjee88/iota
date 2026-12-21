@@ -1,0 +1,8 @@
+[sweep] model=gated_linear params=2.67M device=cuda max_steps=15000 bs=64 patience=8
+[sweep] gated_linear step   500 loss 1.526 bal 0.008 [assoc 0.009 state 0.006] exact 0.002 diff 0.00 * (35s)
+[sweep] gated_linear step  1000 loss 1.085 bal 0.143 [assoc 0.010 state 0.275] exact 0.094 diff 0.00 * (69s)
+[sweep] gated_linear step  1500 loss 1.597 bal 0.394 [assoc 0.027 state 0.760] exact 0.258 diff 0.25 * (142s)
+[sweep] gated_linear step  2000 loss 1.269 bal 0.533 [assoc 0.071 state 0.994] exact 0.340 diff 0.50 * (295s)
+[sweep] gated_linear step  2500 loss 1.036 bal 0.576 [assoc 0.152 state 1.000] exact 0.360 diff 0.75 * (537s)
+[sweep] gated_linear step  3000 loss 1.056 bal 0.621 [assoc 0.243 state 1.000] exact 0.374 diff 1.00 * (871s)
+[sweep] gated_linear step  3500 loss 0.930 bal 0.640 [assoc 0.280 state 1.000] exact 0.392 diff 1.00 * (1253s)

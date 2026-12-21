@@ -3,3 +3,80 @@
 [sweep] gated_linear step  1000 loss 1.542 bal 0.010 [assoc 0.013 state 0.006] exact 0.002 diff 0.00 * (66s)
 [sweep] gated_linear step  1500 loss 1.924 bal 0.009 [assoc 0.011 state 0.006] exact 0.002 diff 0.25  (133s)
 [sweep] gated_linear step  2000 loss 1.956 bal 0.021 [assoc 0.012 state 0.030] exact 0.010 diff 0.50 * (274s)
+[sweep] gated_linear step  2500 loss 1.881 bal 0.113 [assoc 0.016 state 0.210] exact 0.070 diff 0.75 * (498s)
+[sweep] gated_linear step  3000 loss 1.869 bal 0.213 [assoc 0.024 state 0.401] exact 0.136 diff 1.00 * (809s)
+[sweep] gated_linear step  3500 loss 1.935 bal 0.469 [assoc 0.033 state 0.904] exact 0.312 diff 1.00 * (1168s)
+[sweep] gated_linear step  4000 loss 1.729 bal 0.518 [assoc 0.043 state 0.994] exact 0.334 diff 1.00 * (1524s)
+[sweep] gated_linear BEST plateau_acc = 0.5184 -> /kaggle/working/iota/experiments/sweep/traj2/work/bias0_s12/bias0_s12
+  traj bias0_s12 step   500 recall=0.014 wrong_in_prompt=0.32 (chance 0.27) lift len=1.08 last=1.15 len_last=1.37 first=0.87 adjacent=0.98
+  traj bias0_s12 step   600 recall=0.011 wrong_in_prompt=0.28 (chance 0.27) lift len=0.94 last=1.09 len_last=0.86 first=1.14 adjacent=0.92
+  traj bias0_s12 step   700 recall=0.014 wrong_in_prompt=0.31 (chance 0.27) lift len=1.00 last=1.13 len_last=0.99 first=0.96 adjacent=0.94
+  traj bias0_s12 step   800 recall=0.011 wrong_in_prompt=0.30 (chance 0.27) lift len=0.99 last=1.13 len_last=1.08 first=0.89 adjacent=1.05
+  traj bias0_s12 step   900 recall=0.010 wrong_in_prompt=0.26 (chance 0.27) lift len=1.03 last=0.84 len_last=0.79 first=1.17 adjacent=1.07
+  traj bias0_s12 step  1000 recall=0.010 wrong_in_prompt=0.28 (chance 0.27) lift len=1.12 last=0.80 len_last=0.89 first=0.85 adjacent=0.94
+  traj bias0_s12 step  1100 recall=0.007 wrong_in_prompt=0.22 (chance 0.27) lift len=1.05 last=0.99 len_last=1.13 first=0.86 adjacent=0.84
+  traj bias0_s12 step  1200 recall=0.008 wrong_in_prompt=0.25 (chance 0.27) lift len=1.14 last=1.03 len_last=1.21 first=0.91 adjacent=1.10
+  traj bias0_s12 step  1300 recall=0.014 wrong_in_prompt=0.30 (chance 0.27) lift len=0.98 last=1.12 len_last=1.12 first=0.96 adjacent=1.11
+  traj bias0_s12 step  1400 recall=0.011 wrong_in_prompt=0.30 (chance 0.27) lift len=0.99 last=1.13 len_last=1.08 first=0.89 adjacent=1.05
+  traj bias0_s12 step  1500 recall=0.009 wrong_in_prompt=0.27 (chance 0.27) lift len=1.04 last=0.95 len_last=0.95 first=1.03 adjacent=1.12
+  traj bias0_s12 step  1600 recall=0.008 wrong_in_prompt=0.22 (chance 0.27) lift len=0.98 last=1.15 len_last=1.03 first=1.03 adjacent=0.93
+  traj bias0_s12 step  1700 recall=0.011 wrong_in_prompt=0.32 (chance 0.27) lift len=1.00 last=0.88 len_last=0.91 first=1.04 adjacent=1.05
+  traj bias0_s12 step  1800 recall=0.012 wrong_in_prompt=0.31 (chance 0.27) lift len=1.02 last=1.04 len_last=1.04 first=0.92 adjacent=0.86
+  traj bias0_s12 step  1900 recall=0.013 wrong_in_prompt=0.32 (chance 0.27) lift len=1.01 last=1.12 len_last=1.17 first=0.94 adjacent=1.07
+  traj bias0_s12 step  2000 recall=0.011 wrong_in_prompt=0.28 (chance 0.27) lift len=0.95 last=0.83 len_last=0.79 first=0.94 adjacent=1.08
+  traj bias0_s12 step  2100 recall=0.010 wrong_in_prompt=0.28 (chance 0.27) lift len=0.98 last=1.04 len_last=0.88 first=1.06 adjacent=1.15
+  traj bias0_s12 step  2200 recall=0.014 wrong_in_prompt=0.31 (chance 0.27) lift len=1.06 last=0.98 len_last=1.11 first=0.95 adjacent=1.09
+  traj bias0_s12 step  2300 recall=0.015 wrong_in_prompt=0.38 (chance 0.27) lift len=1.06 last=0.98 len_last=1.18 first=0.88 adjacent=1.10
+  traj bias0_s12 step  2400 recall=0.012 wrong_in_prompt=0.31 (chance 0.27) lift len=0.98 last=1.02 len_last=1.15 first=0.97 adjacent=1.02
+  traj bias0_s12 step  2500 recall=0.017 wrong_in_prompt=0.40 (chance 0.27) lift len=0.95 last=1.01 len_last=1.04 first=0.97 adjacent=1.17
+  traj bias0_s12 step  2600 recall=0.019 wrong_in_prompt=0.40 (chance 0.27) lift len=0.99 last=0.98 len_last=0.95 first=1.06 adjacent=1.00
+  traj bias0_s12 step  2700 recall=0.018 wrong_in_prompt=0.42 (chance 0.27) lift len=1.01 last=1.08 len_last=1.11 first=0.91 adjacent=0.93
+  traj bias0_s12 step  2800 recall=0.018 wrong_in_prompt=0.42 (chance 0.27) lift len=0.95 last=1.04 len_last=1.08 first=0.87 adjacent=1.00
+  traj bias0_s12 step  2900 recall=0.019 wrong_in_prompt=0.42 (chance 0.27) lift len=0.96 last=0.88 len_last=0.81 first=0.98 adjacent=0.99
+  traj bias0_s12 step  3000 recall=0.014 wrong_in_prompt=0.43 (chance 0.27) lift len=0.98 last=1.25 len_last=1.31 first=0.86 adjacent=1.06
+  traj bias0_s12 step  3100 recall=0.021 wrong_in_prompt=0.47 (chance 0.27) lift len=1.02 last=1.18 len_last=1.25 first=0.98 adjacent=1.10
+  traj bias0_s12 step  3200 recall=0.020 wrong_in_prompt=0.53 (chance 0.27) lift len=1.03 last=1.03 len_last=1.02 first=0.98 adjacent=1.04
+  traj bias0_s12 step  3300 recall=0.022 wrong_in_prompt=0.53 (chance 0.27) lift len=1.02 last=1.00 len_last=0.98 first=0.97 adjacent=0.97
+  traj bias0_s12 step  3400 recall=0.024 wrong_in_prompt=0.47 (chance 0.27) lift len=0.96 last=1.00 len_last=0.82 first=1.12 adjacent=0.92
+  traj bias0_s12 step  3500 recall=0.026 wrong_in_prompt=0.57 (chance 0.27) lift len=1.00 last=0.96 len_last=0.91 first=1.02 adjacent=1.01
+  traj bias0_s12 step  3600 recall=0.027 wrong_in_prompt=0.55 (chance 0.27) lift len=0.99 last=0.96 len_last=0.98 first=0.95 adjacent=0.96
+  traj bias0_s12 step  3700 recall=0.026 wrong_in_prompt=0.53 (chance 0.27) lift len=1.02 last=1.04 len_last=1.02 first=0.97 adjacent=0.98
+  traj bias0_s12 step  3800 recall=0.028 wrong_in_prompt=0.61 (chance 0.27) lift len=0.99 last=0.96 len_last=0.89 first=0.96 adjacent=1.08
+  traj bias0_s12 step  3900 recall=0.031 wrong_in_prompt=0.61 (chance 0.27) lift len=1.00 last=1.07 len_last=1.04 first=0.95 adjacent=1.00
+  traj bias0_s12 step  4000 recall=0.032 wrong_in_prompt=0.62 (chance 0.27) lift len=0.97 last=1.02 len_last=0.96 first=0.97 adjacent=0.91
+  gates bias0_s12 step   500 L0 eta2 0.670 (max 0.848) std 0.252 value -0.89 filler -0.40 recall 0.014 shuffle +0.000
+  gates bias0_s12 step   600 L0 eta2 0.760 (max 0.848) std 0.308 value -1.00 filler -0.42 recall 0.011 shuffle +0.000
+  gates bias0_s12 step   700 L0 eta2 0.855 (max 0.894) std 0.339 value -1.15 filler -0.42 recall 0.014 shuffle +0.000
+  gates bias0_s12 step   800 L0 eta2 0.735 (max 0.834) std 0.332 value -1.09 filler -0.50 recall 0.011 shuffle +0.000
+  gates bias0_s12 step   900 L0 eta2 0.835 (max 0.898) std 0.436 value -1.44 filler -0.51 recall 0.010 shuffle +0.000
+  gates bias0_s12 step  1000 L0 eta2 0.822 (max 0.858) std 0.506 value -1.47 filler -0.56 recall 0.010 shuffle +0.000
+  gates bias0_s12 step  1100 L0 eta2 0.834 (max 0.863) std 0.469 value -1.45 filler -0.56 recall 0.007 shuffle +0.000
+  gates bias0_s12 step  1200 L0 eta2 0.817 (max 0.843) std 0.506 value -1.67 filler -0.67 recall 0.008 shuffle +0.000
+  gates bias0_s12 step  1300 L0 eta2 0.819 (max 0.865) std 0.524 value -1.67 filler -0.61 recall 0.014 shuffle +0.000
+  gates bias0_s12 step  1400 L0 eta2 0.674 (max 0.706) std 0.468 value -1.43 filler -0.65 recall 0.011 shuffle +0.000
+  gates bias0_s12 step  1500 L0 eta2 0.737 (max 0.763) std 0.555 value -1.62 filler -0.67 recall 0.009 shuffle +0.000
+  gates bias0_s12 step  1600 L0 eta2 0.643 (max 0.722) std 0.521 value -1.57 filler -0.77 recall 0.008 shuffle +0.000
+  gates bias0_s12 step  1700 L0 eta2 0.677 (max 0.717) std 0.520 value -1.61 filler -0.90 recall 0.011 shuffle +0.001
+  gates bias0_s12 step  1800 L0 eta2 0.635 (max 0.696) std 0.504 value -1.14 filler -0.98 recall 0.013 shuffle -0.005
+  gates bias0_s12 step  1900 L0 eta2 0.620 (max 0.686) std 0.497 value -1.09 filler -0.95 recall 0.014 shuffle -0.003
+  gates bias0_s12 step  2000 L0 eta2 0.555 (max 0.675) std 0.475 value -1.07 filler -1.11 recall 0.010 shuffle +0.000
+  gates bias0_s12 step  2100 L0 eta2 0.532 (max 0.616) std 0.488 value -1.07 filler -0.99 recall 0.011 shuffle -0.002
+  gates bias0_s12 step  2200 L0 eta2 0.577 (max 0.680) std 0.492 value -1.05 filler -1.10 recall 0.013 shuffle -0.003
+  gates bias0_s12 step  2300 L0 eta2 0.572 (max 0.690) std 0.470 value -1.07 filler -1.04 recall 0.015 shuffle -0.002
+  gates bias0_s12 step  2400 L0 eta2 0.549 (max 0.693) std 0.472 value -1.02 filler -1.13 recall 0.014 shuffle -0.003
+  gates bias0_s12 step  2500 L0 eta2 0.524 (max 0.696) std 0.469 value -1.02 filler -1.11 recall 0.020 shuffle -0.005
+  gates bias0_s12 step  2600 L0 eta2 0.505 (max 0.690) std 0.506 value -1.01 filler -1.13 recall 0.017 shuffle -0.001
+  gates bias0_s12 step  2700 L0 eta2 0.486 (max 0.681) std 0.521 value -1.00 filler -1.10 recall 0.019 shuffle -0.000
+  gates bias0_s12 step  2800 L0 eta2 0.446 (max 0.665) std 0.547 value -1.01 filler -1.09 recall 0.018 shuffle -0.002
+  gates bias0_s12 step  2900 L0 eta2 0.442 (max 0.661) std 0.549 value -0.95 filler -1.05 recall 0.017 shuffle -0.000
+  gates bias0_s12 step  3000 L0 eta2 0.451 (max 0.666) std 0.543 value -1.01 filler -1.07 recall 0.015 shuffle +0.002
+  gates bias0_s12 step  3100 L0 eta2 0.448 (max 0.651) std 0.559 value -1.03 filler -1.06 recall 0.023 shuffle -0.003
+  gates bias0_s12 step  3200 L0 eta2 0.446 (max 0.646) std 0.576 value -1.03 filler -1.04 recall 0.023 shuffle -0.007
+  gates bias0_s12 step  3300 L0 eta2 0.442 (max 0.632) std 0.570 value -1.01 filler -1.02 recall 0.023 shuffle -0.005
+  gates bias0_s12 step  3400 L0 eta2 0.451 (max 0.625) std 0.587 value -1.06 filler -1.04 recall 0.027 shuffle -0.006
+  gates bias0_s12 step  3500 L0 eta2 0.425 (max 0.587) std 0.583 value -1.07 filler -1.05 recall 0.027 shuffle -0.002
+  gates bias0_s12 step  3600 L0 eta2 0.435 (max 0.614) std 0.586 value -1.02 filler -1.00 recall 0.030 shuffle -0.002
+  gates bias0_s12 step  3700 L0 eta2 0.438 (max 0.624) std 0.597 value -1.03 filler -1.01 recall 0.024 shuffle +0.006
+  gates bias0_s12 step  3800 L0 eta2 0.440 (max 0.611) std 0.601 value -1.01 filler -0.98 recall 0.029 shuffle +0.002
+  gates bias0_s12 step  3900 L0 eta2 0.452 (max 0.627) std 0.617 value -1.00 filler -1.02 recall 0.030 shuffle +0.000
+  gates bias0_s12 step  4000 L0 eta2 0.464 (max 0.628) std 0.614 value -1.01 filler -0.99 recall 0.036 shuffle -0.000

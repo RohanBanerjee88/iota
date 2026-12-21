@@ -1,0 +1,96 @@
+{
+ "run_name": "bias0_s08",
+ "status": "stopped",
+ "best_step": 4000,
+ "last_step": 4000,
+ "eval_acc": [
+  {
+   "step": 500,
+   "per_query": 0.009989297181591153,
+   "exact": 0.008,
+   "balanced": 0.0165,
+   "by_mode": {
+    "assoc_recall": 0.0091,
+    "state_track": 0.024
+   },
+   "difficulty": 0.0
+  },
+  {
+   "step": 1000,
+   "per_query": 0.03424901890831252,
+   "exact": 0.122,
+   "balanced": 0.1893,
+   "by_mode": {
+    "assoc_recall": 0.0133,
+    "state_track": 0.3653
+   },
+   "difficulty": 0.0
+  },
+  {
+   "step": 1500,
+   "per_query": 0.15233678201926507,
+   "exact": 0.356,
+   "balanced": 0.5437,
+   "by_mode": {
+    "assoc_recall": 0.0994,
+    "state_track": 0.988
+   },
+   "difficulty": 0.25
+  },
+  {
+   "step": 2000,
+   "per_query": 0.2643596146985373,
+   "exact": 0.382,
+   "balanced": 0.6089,
+   "by_mode": {
+    "assoc_recall": 0.2178,
+    "state_track": 1.0
+   },
+   "difficulty": 0.5
+  },
+  {
+   "step": 2500,
+   "per_query": 0.32286835533357117,
+   "exact": 0.384,
+   "balanced": 0.64,
+   "by_mode": {
+    "assoc_recall": 0.28,
+    "state_track": 1.0
+   },
+   "difficulty": 0.75
+  },
+  {
+   "step": 3000,
+   "per_query": 0.35247948626471637,
+   "exact": 0.39,
+   "balanced": 0.6557,
+   "by_mode": {
+    "assoc_recall": 0.3115,
+    "state_track": 1.0
+   },
+   "difficulty": 1.0
+  },
+  {
+   "step": 3500,
+   "per_query": 0.3895825900820549,
+   "exact": 0.406,
+   "balanced": 0.6755,
+   "by_mode": {
+    "assoc_recall": 0.3509,
+    "state_track": 1.0
+   },
+   "difficulty": 1.0
+  },
+  {
+   "step": 4000,
+   "per_query": 0.4627185158758473,
+   "exact": 0.422,
+   "balanced": 0.7143,
+   "by_mode": {
+    "assoc_recall": 0.4287,
+    "state_track": 1.0
+   },
+   "difficulty": 1.0
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 job,cell,seed,lr,decay_bias_init,status,last_step,assoc_1500,assoc_3000,assoc_6000,assoc_last,on_track,first_step_ge_thresh,seconds,gpu
 bias0_s05,bias0,5,0.0015,0.0,stopped,4000,0.0121,0.3331,,0.4044,1,4000,1712,1
 bias0_s08,bias0,8,0.0015,0.0,stopped,4000,0.0994,0.3115,,0.4287,1,4000,1607,0
+bias0_s09,bias0,9,0.0015,0.0,stopped,4000,0.0303,0.0994,,0.1241,0,,1713,1
 nudge_s05,nudge,5,0.0015,0.001,stopped,4000,0.0118,0.022,,0.0235,0,,1605,0
 nudge_s08,nudge,8,0.0015,0.001,stopped,4000,0.0307,0.1149,,0.1415,0,,1713,1
 nudge_s09,nudge,9,0.0015,0.001,stopped,4000,0.0755,0.2231,,0.4719,1,4000,1623,0

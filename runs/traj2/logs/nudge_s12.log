@@ -6,3 +6,77 @@
 [sweep] gated_linear step  2500 loss 1.036 bal 0.576 [assoc 0.152 state 1.000] exact 0.360 diff 0.75 * (537s)
 [sweep] gated_linear step  3000 loss 1.056 bal 0.621 [assoc 0.243 state 1.000] exact 0.374 diff 1.00 * (871s)
 [sweep] gated_linear step  3500 loss 0.930 bal 0.640 [assoc 0.280 state 1.000] exact 0.392 diff 1.00 * (1253s)
+[sweep] gated_linear step  4000 loss 0.810 bal 0.687 [assoc 0.373 state 1.000] exact 0.410 diff 1.00 * (1634s)
+[sweep] gated_linear BEST plateau_acc = 0.6866 -> /kaggle/working/iota/experiments/sweep/traj2/work/nudge_s12/nudge_s12
+  traj nudge_s12 step   500 recall=0.009 wrong_in_prompt=0.25 (chance 0.27) lift len=0.99 last=1.14 len_last=1.19 first=1.01 adjacent=0.96
+  traj nudge_s12 step   600 recall=0.011 wrong_in_prompt=0.28 (chance 0.27) lift len=0.96 last=1.07 len_last=0.95 first=0.96 adjacent=0.86
+  traj nudge_s12 step   700 recall=0.009 wrong_in_prompt=0.27 (chance 0.27) lift len=0.96 last=0.94 len_last=0.77 first=0.92 adjacent=1.07
+  traj nudge_s12 step   800 recall=0.011 wrong_in_prompt=0.30 (chance 0.27) lift len=0.98 last=0.87 len_last=0.88 first=1.00 adjacent=0.76
+  traj nudge_s12 step   900 recall=0.013 wrong_in_prompt=0.31 (chance 0.27) lift len=0.99 last=1.00 len_last=0.95 first=0.91 adjacent=0.82
+  traj nudge_s12 step  1000 recall=0.011 wrong_in_prompt=0.33 (chance 0.27) lift len=1.00 last=0.92 len_last=0.90 first=0.93 adjacent=1.12
+  traj nudge_s12 step  1100 recall=0.008 wrong_in_prompt=0.34 (chance 0.27) lift len=1.00 last=1.04 len_last=0.96 first=0.80 adjacent=1.20
+  traj nudge_s12 step  1200 recall=0.010 wrong_in_prompt=0.36 (chance 0.27) lift len=1.00 last=0.93 len_last=1.16 first=0.88 adjacent=1.00
+  traj nudge_s12 step  1300 recall=0.016 wrong_in_prompt=0.40 (chance 0.27) lift len=1.02 last=1.05 len_last=1.04 first=1.01 adjacent=1.00
+  traj nudge_s12 step  1400 recall=0.021 wrong_in_prompt=0.46 (chance 0.27) lift len=1.02 last=1.01 len_last=1.01 first=0.96 adjacent=0.97
+  traj nudge_s12 step  1500 recall=0.019 wrong_in_prompt=0.49 (chance 0.27) lift len=1.01 last=0.96 len_last=0.89 first=1.02 adjacent=1.02
+  traj nudge_s12 step  1600 recall=0.024 wrong_in_prompt=0.55 (chance 0.27) lift len=1.02 last=1.01 len_last=1.10 first=1.06 adjacent=1.07
+  traj nudge_s12 step  1700 recall=0.031 wrong_in_prompt=0.60 (chance 0.27) lift len=1.02 last=1.03 len_last=1.03 first=1.06 adjacent=1.13
+  traj nudge_s12 step  1800 recall=0.040 wrong_in_prompt=0.71 (chance 0.27) lift len=1.04 last=1.04 len_last=1.04 first=0.99 adjacent=1.03
+  traj nudge_s12 step  1900 recall=0.037 wrong_in_prompt=0.75 (chance 0.27) lift len=1.03 last=1.04 len_last=1.16 first=1.04 adjacent=0.98
+  traj nudge_s12 step  2000 recall=0.054 wrong_in_prompt=0.80 (chance 0.27) lift len=1.05 last=1.18 len_last=1.24 first=0.99 adjacent=1.02
+  traj nudge_s12 step  2100 recall=0.056 wrong_in_prompt=0.85 (chance 0.27) lift len=1.03 last=1.46 len_last=1.56 first=1.04 adjacent=1.04
+  traj nudge_s12 step  2200 recall=0.077 wrong_in_prompt=0.89 (chance 0.27) lift len=1.02 last=1.46 len_last=1.65 first=1.01 adjacent=1.01
+  traj nudge_s12 step  2300 recall=0.085 wrong_in_prompt=0.90 (chance 0.27) lift len=1.03 last=1.53 len_last=1.66 first=1.03 adjacent=1.07
+  traj nudge_s12 step  2400 recall=0.093 wrong_in_prompt=0.93 (chance 0.27) lift len=1.00 last=1.74 len_last=1.83 first=1.04 adjacent=0.97
+  traj nudge_s12 step  2500 recall=0.113 wrong_in_prompt=0.94 (chance 0.27) lift len=1.03 last=1.86 len_last=2.06 first=0.95 adjacent=0.95
+  traj nudge_s12 step  2600 recall=0.125 wrong_in_prompt=0.94 (chance 0.27) lift len=1.04 last=2.13 len_last=2.32 first=0.95 adjacent=1.00
+  traj nudge_s12 step  2700 recall=0.138 wrong_in_prompt=0.96 (chance 0.27) lift len=1.04 last=2.36 len_last=2.71 first=1.01 adjacent=1.00
+  traj nudge_s12 step  2800 recall=0.150 wrong_in_prompt=0.94 (chance 0.27) lift len=1.04 last=2.52 len_last=2.87 first=0.93 adjacent=0.94
+  traj nudge_s12 step  2900 recall=0.173 wrong_in_prompt=0.98 (chance 0.27) lift len=1.06 last=2.62 len_last=2.95 first=0.96 adjacent=1.04
+  traj nudge_s12 step  3000 recall=0.167 wrong_in_prompt=0.96 (chance 0.27) lift len=1.08 last=2.70 len_last=3.15 first=0.96 adjacent=0.98
+  traj nudge_s12 step  3100 recall=0.182 wrong_in_prompt=0.99 (chance 0.27) lift len=1.07 last=2.88 len_last=3.15 first=0.87 adjacent=1.04
+  traj nudge_s12 step  3200 recall=0.192 wrong_in_prompt=0.99 (chance 0.27) lift len=1.05 last=3.05 len_last=3.29 first=0.92 adjacent=0.92
+  traj nudge_s12 step  3300 recall=0.208 wrong_in_prompt=0.99 (chance 0.27) lift len=1.08 last=3.06 len_last=3.47 first=0.91 adjacent=1.08
+  traj nudge_s12 step  3400 recall=0.209 wrong_in_prompt=0.99 (chance 0.27) lift len=1.07 last=3.32 len_last=3.69 first=0.92 adjacent=0.98
+  traj nudge_s12 step  3500 recall=0.227 wrong_in_prompt=0.99 (chance 0.27) lift len=1.09 last=3.40 len_last=3.91 first=0.95 adjacent=1.00
+  traj nudge_s12 step  3600 recall=0.255 wrong_in_prompt=0.99 (chance 0.27) lift len=1.14 last=3.42 len_last=4.17 first=0.96 adjacent=1.01
+  traj nudge_s12 step  3700 recall=0.278 wrong_in_prompt=0.99 (chance 0.27) lift len=1.15 last=3.29 len_last=4.17 first=0.97 adjacent=1.03
+  traj nudge_s12 step  3800 recall=0.307 wrong_in_prompt=0.98 (chance 0.27) lift len=1.16 last=3.65 len_last=4.81 first=1.01 adjacent=0.84
+  traj nudge_s12 step  3900 recall=0.310 wrong_in_prompt=0.99 (chance 0.27) lift len=1.19 last=3.85 len_last=5.30 first=1.07 adjacent=0.93
+  traj nudge_s12 step  4000 recall=0.345 wrong_in_prompt=0.99 (chance 0.27) lift len=1.23 last=3.80 len_last=5.42 first=1.12 adjacent=0.90
+  gates nudge_s12 step   500 L0 eta2 0.565 (max 0.678) std 0.181 value -0.81 filler -0.53 recall 0.009 shuffle +0.000
+  gates nudge_s12 step   600 L0 eta2 0.572 (max 0.660) std 0.214 value -0.82 filler -0.62 recall 0.011 shuffle +0.000
+  gates nudge_s12 step   700 L0 eta2 0.458 (max 0.534) std 0.189 value -0.62 filler -0.65 recall 0.007 shuffle +0.000
+  gates nudge_s12 step   800 L0 eta2 0.378 (max 0.553) std 0.228 value -0.65 filler -0.77 recall 0.012 shuffle -0.001
+  gates nudge_s12 step   900 L0 eta2 0.277 (max 0.483) std 0.281 value -0.70 filler -0.87 recall 0.012 shuffle +0.001
+  gates nudge_s12 step  1000 L0 eta2 0.296 (max 0.431) std 0.318 value -0.79 filler -1.01 recall 0.011 shuffle +0.001
+  gates nudge_s12 step  1100 L0 eta2 0.377 (max 0.503) std 0.362 value -0.82 filler -0.97 recall 0.010 shuffle +0.000
+  gates nudge_s12 step  1200 L0 eta2 0.380 (max 0.557) std 0.396 value -0.88 filler -0.94 recall 0.014 shuffle +0.000
+  gates nudge_s12 step  1300 L0 eta2 0.410 (max 0.610) std 0.402 value -0.90 filler -0.88 recall 0.015 shuffle -0.002
+  gates nudge_s12 step  1400 L0 eta2 0.477 (max 0.640) std 0.412 value -0.88 filler -0.83 recall 0.020 shuffle -0.002
+  gates nudge_s12 step  1500 L0 eta2 0.498 (max 0.664) std 0.416 value -0.86 filler -0.78 recall 0.018 shuffle -0.003
+  gates nudge_s12 step  1600 L0 eta2 0.509 (max 0.655) std 0.399 value -0.86 filler -0.74 recall 0.023 shuffle +0.002
+  gates nudge_s12 step  1700 L0 eta2 0.507 (max 0.665) std 0.405 value -0.81 filler -0.74 recall 0.030 shuffle -0.004
+  gates nudge_s12 step  1800 L0 eta2 0.508 (max 0.652) std 0.410 value -0.81 filler -0.72 recall 0.038 shuffle -0.008
+  gates nudge_s12 step  1900 L0 eta2 0.535 (max 0.673) std 0.421 value -0.82 filler -0.68 recall 0.035 shuffle +0.000
+  gates nudge_s12 step  2000 L0 eta2 0.478 (max 0.657) std 0.424 value -0.81 filler -0.73 recall 0.052 shuffle -0.011
+  gates nudge_s12 step  2100 L0 eta2 0.455 (max 0.645) std 0.411 value -0.80 filler -0.69 recall 0.054 shuffle +0.010
+  gates nudge_s12 step  2200 L0 eta2 0.439 (max 0.653) std 0.409 value -0.78 filler -0.67 recall 0.076 shuffle -0.007
+  gates nudge_s12 step  2300 L0 eta2 0.432 (max 0.636) std 0.407 value -0.77 filler -0.68 recall 0.086 shuffle -0.004
+  gates nudge_s12 step  2400 L0 eta2 0.416 (max 0.642) std 0.398 value -0.76 filler -0.70 recall 0.092 shuffle -0.009
+  gates nudge_s12 step  2500 L0 eta2 0.393 (max 0.612) std 0.391 value -0.77 filler -0.72 recall 0.113 shuffle -0.015
+  gates nudge_s12 step  2600 L0 eta2 0.395 (max 0.606) std 0.410 value -0.80 filler -0.77 recall 0.124 shuffle -0.012
+  gates nudge_s12 step  2700 L0 eta2 0.391 (max 0.605) std 0.413 value -0.79 filler -0.86 recall 0.138 shuffle -0.010
+  gates nudge_s12 step  2800 L0 eta2 0.377 (max 0.598) std 0.416 value -0.77 filler -0.83 recall 0.150 shuffle -0.013
+  gates nudge_s12 step  2900 L0 eta2 0.380 (max 0.605) std 0.418 value -0.74 filler -0.81 recall 0.170 shuffle -0.018
+  gates nudge_s12 step  3000 L0 eta2 0.400 (max 0.624) std 0.437 value -0.76 filler -0.79 recall 0.167 shuffle -0.011
+  gates nudge_s12 step  3100 L0 eta2 0.386 (max 0.600) std 0.425 value -0.75 filler -0.77 recall 0.183 shuffle -0.003
+  gates nudge_s12 step  3200 L0 eta2 0.378 (max 0.601) std 0.424 value -0.75 filler -0.74 recall 0.196 shuffle -0.018
+  gates nudge_s12 step  3300 L0 eta2 0.375 (max 0.590) std 0.416 value -0.76 filler -0.73 recall 0.208 shuffle -0.012
+  gates nudge_s12 step  3400 L0 eta2 0.378 (max 0.591) std 0.410 value -0.75 filler -0.74 recall 0.216 shuffle -0.022
+  gates nudge_s12 step  3500 L0 eta2 0.388 (max 0.604) std 0.405 value -0.73 filler -0.69 recall 0.237 shuffle -0.029
+  gates nudge_s12 step  3600 L0 eta2 0.373 (max 0.583) std 0.401 value -0.74 filler -0.70 recall 0.260 shuffle -0.023
+  gates nudge_s12 step  3700 L0 eta2 0.376 (max 0.576) std 0.399 value -0.72 filler -0.67 recall 0.277 shuffle -0.025
+  gates nudge_s12 step  3800 L0 eta2 0.384 (max 0.582) std 0.401 value -0.73 filler -0.65 recall 0.310 shuffle -0.034
+  gates nudge_s12 step  3900 L0 eta2 0.388 (max 0.580) std 0.400 value -0.70 filler -0.63 recall 0.317 shuffle -0.033
+  gates nudge_s12 step  4000 L0 eta2 0.379 (max 0.540) std 0.399 value -0.70 filler -0.66 recall 0.348 shuffle -0.031
